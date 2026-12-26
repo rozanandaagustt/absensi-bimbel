@@ -66,9 +66,9 @@
       $('#holiday-list').innerHTML = data.filter((d) => d.status_hari === 'libur' && d.jenis_libur !== 'akhir_pekan').map((d) =>
         `<li class="item"><span class="tgl">${Number(d.tanggal.slice(8))}</span>
           <div class="item-isi"><span class="item-nama">${esc(d.nama_libur)}</span><p>${tanggal(d.tanggal, { weekday: 'long', day: 'numeric', month: 'long' })}, ${esc(d.jenis_libur.replace('_', ' '))}</p></div></li>`).join('')
-        || '<li class="memuat">Tidak ada libur di luar akhir pekan.</li>';
+        || '<li class="memuat">Tidak ada libur selain hari Minggu.</li>';
       const sync = meta.sinkronisasi;
-      const source = { api: 'API', cadangan: 'data cadangan lokal', kosong: 'belum tersedia (hanya akhir pekan)' };
+      const source = { api: 'API', cadangan: 'data cadangan lokal', kosong: 'belum tersedia (hanya hari Minggu)' };
       $('#sync-info').textContent = sync
         ? `Data libur ${year}: ${source[sync.sumber]}, ${sync.jumlah} tanggal, diperbarui ${new Date(sync.waktu * 1000).toLocaleString('id-ID')}. Tanda * = diatur admin.`
         : `Data libur ${year} belum disinkronkan. Tekan tombol Sinkronkan.`;

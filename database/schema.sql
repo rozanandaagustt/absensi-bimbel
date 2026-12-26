@@ -44,7 +44,7 @@ CREATE TABLE siswa (
   CONSTRAINT fk_siswa_tarif FOREIGN KEY (id_tarif) REFERENCES master_tarif(id_tarif) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
--- Kolom *_otomatis menyimpan hasil API/akhir pekan, terpisah dari keputusan admin.
+-- Kolom *_otomatis menyimpan hasil API/hari Minggu, terpisah dari keputusan admin.
 CREATE TABLE kalender_bimbel (
   id_kalender     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   tanggal         DATE NOT NULL,

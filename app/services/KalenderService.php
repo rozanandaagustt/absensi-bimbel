@@ -1,6 +1,6 @@
 <?php
 /**
- * Aturan prioritas: keputusan admin > libur nasional/cuti bersama > akhir pekan > masuk.
+ * Aturan prioritas: keputusan admin > libur nasional/cuti bersama > hari Minggu > masuk. Sabtu hari kerja.
  * Sumber libur: API, lalu file cadangan database/libur/{tahun}.json bila API gagal atau kosong.
  */
 class KalenderService
@@ -8,11 +8,29 @@ class KalenderService
     /** Pintu masuk untuk semua pembaca kalender: sinkron bila perlu, lalu lengkapi baris bulan. */
     public static function prepare(int $year, int $month): void
     {
+        self::bukaSabtu();
         self::autoSync($year);
         self::ensureMonth($year, $month);
     }
 
-    /** Membuat baris default satu bulan (akhir pekan libur), tanpa menimpa yang sudah ada. */
+    /** Sekali jalan: Sabtu yang dulu tercatat libur akhir pekan dibuka. Keputusan admin tidak diubah. */
+    private static function bukaSabtu(): void
+    {
+        if (Pengaturan::get('sabtu_masuk') === '1') {
+            return;
+        }
+        Database::transaction(function () {
+            Database::run("UPDATE kalender_bimbel SET status_hari = 'masuk', jenis_libur = NULL, nama_libur = NULL
+                WHERE DAYOFWEEK(tanggal) = 7 AND sumber <> 'admin' AND jenis_libur = 'akhir_pekan'");
+            Database::run("UPDATE kalender_bimbel SET jenis_libur = 'khusus', nama_libur = 'Libur khusus'
+                WHERE DAYOFWEEK(tanggal) = 7 AND sumber = 'admin' AND jenis_libur = 'akhir_pekan'");
+            Database::run("UPDATE kalender_bimbel SET status_otomatis = 'masuk', jenis_otomatis = NULL, nama_otomatis = NULL
+                WHERE DAYOFWEEK(tanggal) = 7 AND jenis_otomatis = 'akhir_pekan'");
+            Pengaturan::set('sabtu_masuk', '1');
+        });
+    }
+
+    /** Membuat baris default satu bulan (Minggu libur), tanpa menimpa yang sudah ada. */
     public static function ensureMonth(int $year, int $month): void
     {
         $from = sprintf('%04d-%02d-01', $year, $month);
@@ -80,7 +98,7 @@ class KalenderService
         $message = match ($source) {
             'api'      => 'Sinkronisasi dari API berhasil: ' . count($holidays) . " tanggal libur tahun $year.",
             'cadangan' => "API tidak tersedia atau belum memiliki data $year. Dipakai data cadangan lokal (" . count($holidays) . ' tanggal).',
-            default    => "Data libur $year belum tersedia. Hanya akhir pekan yang ditandai libur; atur tanggal merah secara manual.",
+            default    => "Data libur $year belum tersedia. Hanya hari Minggu yang ditandai libur; atur tanggal merah secara manual.",
         };
         return ['tahun' => $year, 'sumber' => $source, 'jumlah' => count($holidays), 'pesan' => $message];
     }
@@ -119,8 +137,8 @@ class KalenderService
             return ['libur', $holidays[$date]['jenis'], $holidays[$date]['nama']];
         }
         $day = (int) date('w', strtotime($date));
-        if ($day === 0 || $day === 6) {
-            return ['libur', 'akhir_pekan', 'Akhir pekan (' . NAMA_HARI[$day] . ')'];
+        if ($day === 0) {
+            return ['libur', 'akhir_pekan', 'Hari Minggu'];
         }
         return ['masuk', null, null];
     }
