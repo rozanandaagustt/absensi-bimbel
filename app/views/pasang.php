@@ -3,7 +3,7 @@
 <main class="masuk-kartu pasang-kartu">
     <img src="<?= asset('img/pwa/ikon-192.png') ?>" alt="" class="pasang-ikon">
     <h1 class="text-center text-2xl font-extrabold text-[#0f2e2c]">Bimbel AHHA</h1>
-    <p id="pasang-ket" class="pasang-ket" aria-live="polite">Pasang di HP agar terbuka layar penuh, tanpa baris alamat.</p>
+    <p id="pasang-ket" class="pasang-ket" aria-live="polite">Pasang di HP atau komputer agar terbuka di jendela sendiri, tanpa baris alamat.</p>
     <button type="button" id="pasang" class="masuk-tombol" hidden>Pasang Aplikasi</button>
     <ol id="pasang-ios" class="pasang-langkah" hidden>
         <li>Buka halaman ini di <b>Safari</b>.</li>
