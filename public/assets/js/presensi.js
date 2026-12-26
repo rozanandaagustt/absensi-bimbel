@@ -4,7 +4,6 @@
   const grid = $('#grid');
   const form = $('#form-presensi');
   const field = (name) => $(`[data-f="${name}"]`, form);
-  const BARIS_MIN = 8;
   const LETTER = { hadir: '', izin: 'I', sakit: 'S', alpa: 'A' };
   const PAY = {
     lunas: ['check-circle-2', 'text-green-600', 'Lunas'],
@@ -65,13 +64,6 @@
     ? '<span class="tag-jenis badge-violet">Privat</span>'
     : '<span class="tag-jenis badge-blue">Reguler</span>');
 
-  /** Baris kosong agar tinggi tabel tetap walau siswanya sedikit. */
-  function emptyRows(filled) {
-    const days = data.kalender.map((d) => `<td class="${d.status_hari === 'libur' ? 'td-libur' : ''} ${d.tanggal === data.hari_ini ? 'td-today' : ''}"><span class="cell"></span></td>`).join('');
-    return `<tr class="baris-isi" aria-hidden="true"><th class="col-nama"><span class="siswa"><span class="avatar"></span><span><span class="block">&nbsp;</span><small>&nbsp;</small></span></span></th>${days}<td class="col-bayar"></td></tr>`
-      .repeat(Math.max(0, BARIS_MIN - filled));
-  }
-
   function render() {
     const head = data.kalender.map((d, i) => `
       <th class="${d.status_hari === 'libur' ? 'td-libur' : ''}"><button type="button" class="day-head ${d.status_hari === 'libur' ? 'is-libur' : ''} ${d.tanggal === data.hari_ini ? 'is-today' : ''}"
@@ -91,7 +83,7 @@
           ${mark}${pay ? `<span class="cell-pay"><i data-lucide="${pay[0]}" class="${pay[1]}"></i></span>` : ''}</button></td>`;
       }).join('')}${billCell(s)}</tr>`).join('');
 
-    grid.innerHTML = `<thead><tr><th class="col-nama">Nama Siswa</th>${head}<th class="col-bayar">Belum Dibayar</th></tr></thead><tbody>${body}${emptyRows(data.siswa.length)}</tbody>`;
+    grid.innerHTML = `<thead><tr><th class="col-nama">Nama Siswa</th>${head}<th class="col-bayar">Belum Dibayar</th></tr></thead><tbody>${body}</tbody>`;
     $('#total-hadir').textContent = data.presensi.filter((p) => p.status_kehadiran === 'hadir').length;
     $('#total-tagih').textContent = rupiah(data.siswa.reduce((sum, s) => sum + s.sisa_tagihan, 0));
     $('#empty').classList.toggle('hidden', data.siswa.length > 0);

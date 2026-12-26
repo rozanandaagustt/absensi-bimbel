@@ -370,20 +370,13 @@ main > :nth-child(n+4) { animation-delay: .18s; }
 .tanya-centang input { width: 1.2rem; height: 1.2rem; flex-shrink: 0; accent-color: #dc2626; }
 .tanya-tombol button:disabled { opacity: .45; cursor: not-allowed; }
 
-/* Jenis siswa di bawah nama, dan baris kosong pengisi tabel. */
+/* Jenis siswa di bawah nama. */
 .siswa .ket-siswa { display: flex; flex-wrap: wrap; align-items: center; column-gap: .3rem; white-space: nowrap; }
 .tag-jenis { border-radius: 999px; padding: 0 .35rem; font-size: .65rem; font-weight: 700; line-height: 1.5; }
-.baris-isi .cell { cursor: default; }
-.baris-isi .cell:hover::before { transform: none; }
-@media print { .baris-isi { display: none; } }
 /* Saringan jenis di halaman presensi: satu baris sendiri di ponsel. */
 .absen-bar .chips { width: 100%; }
 .absen-bar .chips label { flex: 1; text-align: center; }
 @media (min-width: 640px) { .absen-bar .chips { width: auto; } }
-/* Tinggi tabel presensi tetap, berapa pun jumlah siswa yang tampil. */
-.grid-wrap { height: min(70vh, 34.2rem); }
-.grid-table tbody tr > * { height: 3.75rem; }
-@media print { .grid-wrap { height: auto; max-height: none; } }
 
 /* Import siswa dari Excel */
 .impor-langkah { list-style: decimal; padding-left: 1.2rem; display: grid; gap: 1rem; font-size: .875rem; }
