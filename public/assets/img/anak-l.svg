@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.e{animation:e 3.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes e{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}</style>
+<circle cx="32" cy="32" r="32" fill="#dbeafe"/>
+<path d="M13 58c2-10 10-13 19-13s17 3 19 13c-5 4-11 6-19 6s-14-2-19-6z" fill="#2563eb"/><path d="M25 47l7 6 7-6z" fill="#fff"/><path d="M32 52l-3 4 3 8 3-8z" fill="#1e3a8a"/>
+<g fill="#f6c49b"><circle cx="17" cy="31" r="3.5"/><circle cx="47" cy="31" r="3.5"/><circle cx="32" cy="29" r="16"/></g>
+<path d="M17 28C14 15 21 9 27 10l1-4 4 4 5-3v4c9 2 13 8 10 18l-4-7c-8 3-17 2-23-1z" fill="#2b211c"/>
+<g fill="#1e293b"><ellipse class="e" cx="25.5" cy="30" rx="2.3" ry="2.9"/><ellipse class="e" cx="38.5" cy="30" rx="2.3" ry="2.9"/></g>
+<g fill="#fb7185" opacity=".55"><circle cx="21.5" cy="36" r="3"/><circle cx="42.5" cy="36" r="3"/></g>
+<path d="M26.5 37q5.500 5 11 0" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/></svg>

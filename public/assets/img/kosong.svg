@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" role="img" aria-label="Kotak kosong">
+<style>
+  .k{animation:k 3s ease-in-out infinite}.b{animation:b 3s ease-in-out infinite;transform-origin:80px 122px}
+  @keyframes k{50%{transform:translateY(-10px) rotate(4deg)}}
+  @keyframes b{50%{transform:scaleX(.82)}}
+</style>
+<ellipse class="b" cx="80" cy="122" rx="56" ry="5" fill="#e2e8f0"/>
+<path d="M30 70 h100 v44 a6 6 0 0 1 -6 6 h-88 a6 6 0 0 1 -6 -6z" fill="#bfe3df"/>
+<path d="M30 70 L14 56 L52 50 L66 70z M130 70 L146 56 L108 50 L94 70z" fill="#8fcfc9"/>
+<g class="k" style="transform-origin:80px 36px">
+  <rect x="58" y="12" width="44" height="50" rx="6" fill="#fff" stroke="#3aa8a2" stroke-width="3"/>
+  <circle cx="71" cy="32" r="3" fill="#17625f"/><circle cx="89" cy="32" r="3" fill="#17625f"/><path d="M72 48 q8 -7 16 0" fill="none" stroke="#17625f" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

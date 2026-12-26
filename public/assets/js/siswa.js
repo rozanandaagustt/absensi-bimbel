@@ -1,0 +1,115 @@
+(() => {
+  'use strict';
+  const { $, esc, rupiah, tanggal, icons, link, toast, api, run, loadingRow, pagination, openModal, closeModal, debounce } = window.AHHA;
+  const form = $('#form-siswa');
+  const rows = $('#rows');
+  const detail = $('#student-detail');
+  let page = 1;
+  let students = [];
+
+  function openForm(student) {
+    form.reset();
+    form.elements.id_siswa.value = '';
+    if (student) {
+      for (const [key, value] of Object.entries(student)) {
+        if (form.elements[key]) form.elements[key].value = value;
+      }
+    } else {
+      form.elements.tarif_pertemuan.value = form.dataset.defaultTarif;
+    }
+    openModal('modal-siswa');
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    run(event.submitter, async () => {
+      const body = Object.fromEntries(new FormData(form));
+      const id = body.id_siswa;
+      delete body.id_siswa;
+      const result = await api(id ? `siswa/${id}` : 'siswa', { method: id ? 'PUT' : 'POST', body });
+      closeModal('modal-siswa');
+      toast(result.message);
+      if (detail) location.reload();
+      else load();
+    });
+  });
+
+  async function load() {
+    rows.innerHTML = '<li class="memuat">Memuat…</li>';
+    await run(null, async () => {
+      const { data, meta } = await api('siswa', { query: { cari: $('#search').value, status: $('#status input:checked').value, page } });
+      if (!data.length && page > 1) { page -= 1; return load(); }
+      students = data;
+      rows.innerHTML = data.map((s) => `
+        <li class="item">
+          <img class="avatar" src="${link('assets/img/anak-' + (s.jenis_kelamin === 'P' ? 'p' : 'l') + '.svg')}" alt="">
+          <div class="item-isi">
+            <a class="item-nama" href="${link('siswa/' + s.id_siswa)}">${esc(s.nama_siswa)}</a>
+            ${s.status_siswa === 'nonaktif' ? '<span class="badge badge-slate">Nonaktif</span>' : ''}
+            <p>${esc(s.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan')}, wali ${esc(s.nama_wali)}</p>
+            <p>${esc(s.no_hp_wali)}</p>
+          </div>
+          <div class="item-angka">
+            <b class="${s.sisa_tagihan ? 'text-amber-600' : 'text-emerald-600'}">${s.sisa_tagihan ? rupiah(s.sisa_tagihan) : 'Lunas'}</b>
+            <small>Tarif ${rupiah(s.tarif_pertemuan)}</small>
+          </div>
+          <div class="item-aksi">
+            <a class="btn-icon" href="${link('siswa/' + s.id_siswa)}" title="Detail" aria-label="Detail"><i data-lucide="eye" class="h-4 w-4"></i></a>
+            <button type="button" class="btn-icon" data-edit="${s.id_siswa}" title="Edit" aria-label="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></button>
+            <button type="button" class="btn-icon" data-toggle="${s.id_siswa}" title="${s.status_siswa === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}" aria-label="${s.status_siswa === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}">
+              <i data-lucide="${s.status_siswa === 'aktif' ? 'user-x' : 'user-check'}" class="h-4 w-4"></i></button>
+          </div>
+        </li>`).join('');
+      $('#empty').classList.toggle('hidden', data.length > 0);
+      pagination($('#pagination'), meta, (next) => { page = next; load(); });
+      icons();
+    });
+  }
+
+  async function loadDetail() {
+    const id = detail.dataset.id;
+    await run(null, async () => {
+      const [{ data: student }, { data: history }] = await Promise.all([
+        api(`siswa/${id}`),
+        api('pembayaran', { query: { id_siswa: id, per_page: 10 } }),
+      ]);
+      students = [student];
+      detail.querySelectorAll('[data-detail]').forEach((el) => { el.textContent = rupiah(student[el.dataset.detail]); });
+      $('#attendance').innerHTML = Object.entries(student.rekap_kehadiran)
+        .map(([status, count]) => `<span class="badge badge-slate">${esc(status)}: ${count}</span>`).join('');
+      $('#history').innerHTML = history.map((t) => `
+        <tr><td><a class="text-brand-700 hover:underline" href="${link('pembayaran/' + t.id_pembayaran)}">${esc(t.kode_pembayaran)}</a></td>
+        <td>${tanggal(t.tanggal_pembayaran)}</td><td class="text-right">${rupiah(t.jumlah_bayar)}</td></tr>`).join('')
+        || '<tr><td colspan="3" class="text-center text-slate-400">Belum ada transaksi.</td></tr>';
+    });
+  }
+
+  if (detail) {
+    $('#edit-student').addEventListener('click', () => students[0] && openForm(students[0]));
+    document.addEventListener('pembayaran:sukses', loadDetail);
+    loadDetail();
+    return;
+  }
+
+  $('#add-student').addEventListener('click', () => openForm(null));
+  $('#search').addEventListener('input', debounce(() => { page = 1; load(); }));
+  $('#status').addEventListener('change', () => { page = 1; load(); });
+  rows.addEventListener('click', (event) => {
+    const edit = event.target.closest('[data-edit]');
+    const toggle = event.target.closest('[data-toggle]');
+    if (edit) openForm(students.find((s) => s.id_siswa === Number(edit.dataset.edit)));
+    if (toggle) {
+      const student = students.find((s) => s.id_siswa === Number(toggle.dataset.toggle));
+      const next = student.status_siswa === 'aktif' ? 'nonaktif' : 'aktif';
+      if (!confirm(`Ubah status ${student.nama_siswa} menjadi ${next}? Riwayat presensi dan pembayaran tetap tersimpan.`)) return;
+      run(toggle, async () => {
+        toast((await api(`siswa/${student.id_siswa}`, { method: 'PUT', body: { status_siswa: next } })).message);
+        await load();
+      });
+    }
+  });
+  // Pencarian dari Beranda: /siswa?cari=...
+  const initial = new URLSearchParams(location.search).get('cari');
+  if (initial) { $('#search').value = initial; $('#status input[value=""]').checked = true; }
+  load();
+})();

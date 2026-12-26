@@ -1,0 +1,30 @@
+{
+  "meta": {"year": 2026, "catatan": "Cadangan bila API tidak tersedia. Tanggal disalin dari API indonesian-holidays (SKB 3 Menteri), diakses 25-12-2026."},
+  "data": [
+    {"date": "2026-01-01", "name": "Tahun Baru Masehi", "type": "national_holiday"},
+    {"date": "2026-01-16", "name": "Isra Mikraj Nabi Muhammad SAW", "type": "national_holiday"},
+    {"date": "2026-02-16", "name": "Cuti Bersama Tahun Baru Imlek", "type": "joint_leave"},
+    {"date": "2026-02-17", "name": "Tahun Baru Imlek", "type": "national_holiday"},
+    {"date": "2026-03-18", "name": "Cuti Bersama Hari Suci Nyepi", "type": "joint_leave"},
+    {"date": "2026-03-19", "name": "Hari Suci Nyepi", "type": "national_holiday"},
+    {"date": "2026-03-20", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2026-03-21", "name": "Hari Raya Idul Fitri", "type": "national_holiday"},
+    {"date": "2026-03-22", "name": "Hari Raya Idul Fitri", "type": "national_holiday"},
+    {"date": "2026-03-23", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2026-03-24", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2026-04-03", "name": "Wafat Yesus Kristus", "type": "national_holiday"},
+    {"date": "2026-04-05", "name": "Kebangkitan Yesus Kristus (Paskah)", "type": "national_holiday"},
+    {"date": "2026-05-01", "name": "Hari Buruh Internasional", "type": "national_holiday"},
+    {"date": "2026-05-14", "name": "Kenaikan Yesus Kristus", "type": "national_holiday"},
+    {"date": "2026-05-15", "name": "Cuti Bersama Kenaikan Yesus Kristus", "type": "joint_leave"},
+    {"date": "2026-05-27", "name": "Hari Raya Idul Adha", "type": "national_holiday"},
+    {"date": "2026-05-28", "name": "Cuti Bersama Idul Adha", "type": "joint_leave"},
+    {"date": "2026-05-31", "name": "Hari Raya Waisak", "type": "national_holiday"},
+    {"date": "2026-06-01", "name": "Hari Lahir Pancasila", "type": "national_holiday"},
+    {"date": "2026-06-16", "name": "Tahun Baru Islam", "type": "national_holiday"},
+    {"date": "2026-08-17", "name": "Hari Kemerdekaan Republik Indonesia", "type": "national_holiday"},
+    {"date": "2026-08-25", "name": "Maulid Nabi Muhammad SAW", "type": "national_holiday"},
+    {"date": "2026-12-24", "name": "Cuti Bersama Natal", "type": "joint_leave"},
+    {"date": "2026-12-25", "name": "Hari Raya Natal", "type": "national_holiday"}
+  ]
+}

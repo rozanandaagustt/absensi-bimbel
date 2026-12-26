@@ -1,0 +1,31 @@
+{
+  "meta": {"year": 2027, "catatan": "Cadangan dari pengumuman SKB 3 Menteri di kemenkopmk.go.id (18 libur nasional, 8 cuti bersama), diakses 25-12-2026. Saat itu API belum memiliki data 2027."},
+  "data": [
+    {"date": "2027-01-01", "name": "Tahun Baru Masehi", "type": "national_holiday"},
+    {"date": "2027-01-05", "name": "Isra Mikraj Nabi Muhammad SAW", "type": "national_holiday"},
+    {"date": "2027-02-05", "name": "Cuti Bersama Tahun Baru Imlek", "type": "joint_leave"},
+    {"date": "2027-02-06", "name": "Tahun Baru Imlek", "type": "national_holiday"},
+    {"date": "2027-03-08", "name": "Hari Suci Nyepi", "type": "national_holiday"},
+    {"date": "2027-03-09", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2027-03-10", "name": "Hari Raya Idul Fitri", "type": "national_holiday"},
+    {"date": "2027-03-11", "name": "Hari Raya Idul Fitri", "type": "national_holiday"},
+    {"date": "2027-03-12", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2027-03-15", "name": "Cuti Bersama Idul Fitri", "type": "joint_leave"},
+    {"date": "2027-03-25", "name": "Cuti Bersama Wafat Yesus Kristus", "type": "joint_leave"},
+    {"date": "2027-03-26", "name": "Wafat Yesus Kristus", "type": "national_holiday"},
+    {"date": "2027-03-28", "name": "Kebangkitan Yesus Kristus (Paskah)", "type": "national_holiday"},
+    {"date": "2027-05-01", "name": "Hari Buruh Internasional", "type": "national_holiday"},
+    {"date": "2027-05-06", "name": "Kenaikan Yesus Kristus", "type": "national_holiday"},
+    {"date": "2027-05-17", "name": "Hari Raya Idul Adha", "type": "national_holiday"},
+    {"date": "2027-05-18", "name": "Cuti Bersama Idul Adha", "type": "joint_leave"},
+    {"date": "2027-05-19", "name": "Cuti Bersama Hari Raya Waisak", "type": "joint_leave"},
+    {"date": "2027-05-20", "name": "Hari Raya Waisak", "type": "national_holiday"},
+    {"date": "2027-06-01", "name": "Hari Lahir Pancasila", "type": "national_holiday"},
+    {"date": "2027-06-06", "name": "Tahun Baru Islam", "type": "national_holiday"},
+    {"date": "2027-08-15", "name": "Maulid Nabi Muhammad SAW", "type": "national_holiday"},
+    {"date": "2027-08-17", "name": "Hari Kemerdekaan Republik Indonesia", "type": "national_holiday"},
+    {"date": "2027-12-24", "name": "Cuti Bersama Natal", "type": "joint_leave"},
+    {"date": "2027-12-25", "name": "Hari Raya Natal", "type": "national_holiday"},
+    {"date": "2027-12-26", "name": "Isra Mikraj Nabi Muhammad SAW", "type": "national_holiday"}
+  ]
+}

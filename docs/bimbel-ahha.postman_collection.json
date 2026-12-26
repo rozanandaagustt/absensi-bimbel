@@ -1,0 +1,283 @@
+{
+  "info": {
+    "name": "Bimbel AHHA API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/bimbel-ahha/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data;",
+              "if (d.token) pm.collectionVariables.set('token', d.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profil",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/auth/profile"
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/dashboard"
+      }
+    },
+    {
+      "name": "Daftar siswa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/siswa?page=1&per_page=10"
+      }
+    },
+    {
+      "name": "Detail siswa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/siswa/1"
+      }
+    },
+    {
+      "name": "Tambah siswa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/siswa",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_siswa\": \"Ahmad\",\n  \"jenis_kelamin\": \"L\",\n  \"alamat\": \"Jl. Melati\",\n  \"nama_wali\": \"Budi\",\n  \"no_hp_wali\": \"081200000001\",\n  \"tarif_pertemuan\": 15000\n}"
+        }
+      }
+    },
+    {
+      "name": "Edit siswa",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/siswa/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tarif_pertemuan\": 17500\n}"
+        }
+      }
+    },
+    {
+      "name": "Data presensi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/presensi?bulan=12&tahun=2026"
+      }
+    },
+    {
+      "name": "Simpan presensi",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/presensi",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_siswa\": 1,\n  \"tanggal\": \"2026-12-11\",\n  \"status_kehadiran\": \"hadir\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Edit presensi",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/presensi/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_kehadiran\": \"hadir\",\n  \"jam_presensi\": \"16:00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Hapus presensi",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/presensi/1"
+      }
+    },
+    {
+      "name": "Tagihan siswa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/pembayaran/tagihan?id_siswa=1"
+      }
+    },
+    {
+      "name": "Simpan pembayaran",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/pembayaran",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_siswa\": 1,\n  \"id_presensi\": [\n    3\n  ],\n  \"jumlah_bayar\": 15000,\n  \"metode_pembayaran\": \"harian\",\n  \"kunci_idempoten\": \"{{$guid}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Riwayat transaksi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/pembayaran"
+      }
+    },
+    {
+      "name": "Kalender",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/kalender?bulan=1&tahun=2027"
+      }
+    },
+    {
+      "name": "Ubah status tanggal",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/kalender/2027-01-04",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_hari\": \"libur\",\n  \"nama_libur\": \"Libur khusus\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Kembalikan otomatis",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/kalender/2027-01-04"
+      }
+    },
+    {
+      "name": "Sinkronisasi libur",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/kalender/sinkron",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tahun\": 2027\n}"
+        }
+      }
+    },
+    {
+      "name": "Laporan presensi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/laporan/presensi?jenis=bulanan&bulan=12&tahun=2026"
+      }
+    },
+    {
+      "name": "Laporan pembayaran",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/laporan/pembayaran?jenis=tagihan"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/auth/logout"
+      }
+    }
+  ]
+}
