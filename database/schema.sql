@@ -150,5 +150,4 @@ CREATE TABLE sesi (
 INSERT INTO pengaturan (nama_pengaturan, nilai_pengaturan) VALUES
 ('nama_bimbel', 'Bimbel AHHA'),
 ('alamat_bimbel', 'Jl. Contoh No. 1'),
-('telepon_bimbel', '0812-0000-0000'),
-('tarif_default', '15000');
+('telepon_bimbel', '0812-0000-0000');

@@ -66,7 +66,12 @@ check('method salah 405', $c === 405, $c);
 echo "== Siswa\n";
 [$c, $r] = api('POST', '/siswa', ['nama_siswa' => '']);
 check('validasi 422 dengan rincian', $c === 422 && isset($r['errors']), $r);
-$student = ['nama_siswa' => 'Uji API ' . time(), 'jenis_kelamin' => 'P', 'alamat' => 'Jl. Uji', 'nama_wali' => 'Wali', 'no_hp_wali' => '081234567890', 'tarif_pertemuan' => 15000];
+$tarif = fn(int $nominal) => api('POST', '/tarif', ['jenis' => 'reguler', 'nama_tarif' => 'Uji ' . uniqid(), 'nominal' => $nominal])[1]['data']['id_tarif'] ?? 0;
+[$t15, $t20] = [$tarif(15000), $tarif(20000)];
+$student = ['nama_siswa' => 'Uji API ' . time(), 'jenis_kelamin' => 'P', 'alamat' => 'Jl. Uji', 'nama_wali' => 'Wali', 'no_hp_wali' => '081234567890'];
+[$c] = api('POST', '/siswa', $student + ['tarif_pertemuan' => 15000]);
+check('siswa tanpa Master Tarif ditolak', $c === 422, $c);
+$student['id_tarif'] = $t15;
 [$c, $r] = api('POST', '/siswa', $student);
 $id = $r['data']['id_siswa'] ?? 0;
 check('tambah siswa 201', $c === 201 && $id > 0, $r);
@@ -104,7 +109,7 @@ for ($i = 1; $i < 4; $i++) {
 }
 [$c] = api('POST', '/presensi', $make(date('Y-m-d', strtotime('+10 day'))));
 check('tanggal mendatang ditolak', $c === 422, $c);
-api('PUT', "/siswa/$id", ['tarif_pertemuan' => 20000]);
+api('PUT', "/siswa/$id", ['id_tarif' => $t20]);
 [, $r] = api('GET', "/pembayaran/tagihan?id_siswa=$id");
 check('tarif lama tidak berubah (4 x 15.000)', $r['data']['total_tagihan'] == 60000, $r['data']);
 $meet = array_column($r['data']['pertemuan'], 'id_presensi');
@@ -166,6 +171,20 @@ foreach (['presensi?jenis=bulanan', "presensi?jenis=per_siswa&id_siswa=$id", 'pe
 foreach (array_slice($dates, 0, 8) as $d) {
     api('DELETE', "/kalender/$d");
 }
+
+echo "== Hapus siswa\n";
+[$c] = api('DELETE', "/siswa/$id");
+check('siswa berriwayat tidak terhapus tanpa persetujuan', $c === 422, $c);
+[, $r] = api('GET', "/pembayaran?id_siswa=$id");
+check('riwayat masih utuh', count($r['data']) > 0, $r);
+[$c, $r] = api('DELETE', "/siswa/$id", ['hapus_riwayat' => true]);
+check('hapus siswa beserta riwayat', $c === 200, $r);
+[$c] = api('GET', "/siswa/$id");
+check('siswa hilang', $c === 404, $c);
+[, $r] = api('GET', "/pembayaran?id_siswa=$id");
+check('pembayaran ikut terhapus', $r['data'] === [], $r);
+[$c] = api('DELETE', "/siswa/999999", ['hapus_riwayat' => true]);
+check('hapus siswa tidak ada 404', $c === 404, $c);
 
 echo "== Logout dan rate limit\n";
 [$c] = api('POST', '/auth/logout');

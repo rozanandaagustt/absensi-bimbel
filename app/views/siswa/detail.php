@@ -2,6 +2,7 @@
     <div class="mb-4 flex flex-wrap gap-2">
         <a href="<?= url('siswa') ?>" class="btn-secondary"><i data-lucide="arrow-left" class="h-4 w-4"></i>Kembali</a>
         <button type="button" class="btn-secondary ml-auto" id="edit-student"><i data-lucide="pencil" class="h-4 w-4"></i>Edit</button>
+        <button type="button" class="btn-secondary !text-red-600" id="delete-student" aria-label="Hapus siswa" title="Hapus siswa"><i data-lucide="trash-2" class="h-4 w-4"></i><span class="hidden sm:inline">Hapus</span></button>
         <button type="button" class="btn-primary" data-pay="<?= (int) $siswa['id_siswa'] ?>"><i data-lucide="wallet" class="h-4 w-4"></i>Bayar</button>
     </div>
     <div class="grid gap-4 lg:grid-cols-3">
@@ -35,5 +36,5 @@
         </div>
     </div>
 </div>
-<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Edit Siswa', 'body' => 'siswa/form', 'data' => ['tarifDefault' => $tarifDefault, 'daftarTarif' => $daftarTarif], 'wide' => true]); ?>
+<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Edit Siswa', 'body' => 'siswa/form', 'data' => ['daftarTarif' => $daftarTarif], 'wide' => true]); ?>
 <?php component('modal', ['id' => 'modal-bayar', 'title' => 'Pembayaran', 'body' => 'pembayaran/modal', 'wide' => true]); ?>

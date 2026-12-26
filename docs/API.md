@@ -106,7 +106,7 @@ Respons: `data.judul`, `data.kolom[]` (`key,label,tipe`), `data.baris[]`, `data.
 |---|---|---|
 | GET | `/dashboard` | Statistik, grafik, aktivitas |
 | GET | `/pengaturan` | Nilai pengaturan dan `password_bawaan` (true/false) |
-| PUT | `/pengaturan` | `nama_bimbel, alamat_bimbel, telepon_bimbel, tarif_default` |
+| PUT | `/pengaturan` | `nama_bimbel, alamat_bimbel, telepon_bimbel` |
 | PUT | `/pengaturan/password` | `password_lama, password, konfirmasi`. Semua token dicabut |
 
 ## CORS
@@ -121,5 +121,9 @@ Aplikasi mobile tidak memerlukannya. Untuk Flutter Web, isi `cors_origins` di `c
 | POST | `/tarif` | `jenis`, `nama_tarif`, `nominal` (> 0) |
 | PUT | `/tarif/{id}` | `status_tarif` (nominal tidak bisa diubah) |
 
-`/siswa` juga menerima `jenis_siswa` (bawaan `reguler`) dan `id_tarif`. Bila `id_tarif` diisi,
-`tarif_pertemuan` diambil dari Master Tarif. `GET /siswa?jenis=privat` menyaring menurut jenis.
+`/siswa` menerima `jenis_siswa` (bawaan `reguler`) dan `id_tarif` (wajib saat menambah siswa).
+`tarif_pertemuan` selalu diambil dari Master Tarif; nilai kiriman klien diabaikan.
+`GET /siswa?jenis=privat` menyaring menurut jenis.
+
+`DELETE /siswa/{id}` menghapus permanen. Bila siswa punya presensi atau pembayaran, kirim
+`{"hapus_riwayat": true}` agar semuanya ikut terhapus; tanpa itu ditolak (422).

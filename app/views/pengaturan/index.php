@@ -4,7 +4,6 @@
         <label class="block"><span class="label">Nama bimbel</span><input class="input" name="nama_bimbel" required maxlength="100" value="<?= e($values['nama_bimbel']) ?>"></label>
         <label class="block"><span class="label">Alamat</span><input class="input" name="alamat_bimbel" maxlength="255" value="<?= e($values['alamat_bimbel']) ?>"></label>
         <label class="block"><span class="label">Telepon</span><input class="input" name="telepon_bimbel" maxlength="20" value="<?= e($values['telepon_bimbel']) ?>"></label>
-        <label class="block"><span class="label">Tarif default siswa baru (Rp)</span><input class="input" type="number" min="0" step="500" name="tarif_default" required value="<?= e($values['tarif_default']) ?>"></label>
         <button class="btn-primary w-full justify-center !rounded-full">Simpan</button>
     </form>
     <form class="absen-buku space-y-4 self-start p-5" data-ajax-form="pengaturan/password" data-method="PUT" data-reset>

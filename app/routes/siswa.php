@@ -4,5 +4,6 @@ return [
     ['GET',  '/siswa/{id}', [SiswaController::class, 'show']],
     ['POST', '/siswa',      [SiswaController::class, 'store']],
     ['PUT',  '/siswa/{id}', [SiswaController::class, 'update']],
+    ['DELETE', '/siswa/{id}', [SiswaController::class, 'destroy']],
     ['GET',  '/dashboard',  [DashboardController::class, 'data']],
 ];

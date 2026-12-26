@@ -9,14 +9,13 @@ class SiswaController
         'alamat'          => 'required|max:1000',
         'nama_wali'       => 'required|max:100',
         'no_hp_wali'      => 'required|phone',
-        'tarif_pertemuan' => 'required|numeric',
         'status_siswa'    => 'required|in:aktif,nonaktif',
     ];
 
     public function page(Request $r): void
     {
         view('siswa/index', ['title' => 'Data Siswa', 'active' => 'siswa', 'scripts' => ['siswa'],
-            'tarifDefault' => Pengaturan::get('tarif_default', '15000'), 'daftarTarif' => MasterTarif::all()]);
+            'daftarTarif' => MasterTarif::all()]);
     }
 
     public function detailPage(Request $r): void
@@ -24,7 +23,7 @@ class SiswaController
         $siswa = Siswa::find($r->id());
         view('siswa/detail', ['title' => 'Detail Siswa', 'active' => 'siswa', 'scripts' => ['siswa', 'pembayaran'],
             'siswa' => $siswa,
-            'tarifDefault' => Pengaturan::get('tarif_default', '15000'), 'daftarTarif' => MasterTarif::all()]);
+            'daftarTarif' => MasterTarif::all()]);
     }
 
     public function index(Request $r): void
@@ -47,6 +46,8 @@ class SiswaController
             array_map('intval', array_column($attendance, 'n', 'status_kehadiran'))
         );
         $siswa['nama_tarif'] = $siswa['id_tarif'] ? (MasterTarif::find($siswa['id_tarif'])['nama_tarif'] ?? null) : null;
+        $siswa['jumlah_pembayaran'] = (int) Database::value('SELECT COUNT(*) FROM pembayaran WHERE id_siswa = ?', [$siswa['id_siswa']]);
+        $siswa['total_dibayarkan'] = (float) Database::value('SELECT COALESCE(SUM(jumlah_bayar),0) FROM pembayaran WHERE id_siswa = ?', [$siswa['id_siswa']]);
         $siswa['total_tagihan'] = $bill['total_tagihan'];
         $siswa['sudah_dibayar'] = $bill['sudah_dibayar'];
         $siswa['sisa_tagihan'] = $bill['sisa_tagihan'];
@@ -56,10 +57,8 @@ class SiswaController
     public function store(Request $r): void
     {
         $body = $r->body() + ['status_siswa' => 'aktif', 'jenis_siswa' => 'reguler'];
-        if (!empty($body['id_tarif'])) {
-            $body += ['tarif_pertemuan' => 0]; // diisi dari Master Tarif
-        }
-        $data = $this->terapkanTarif(Validator::check($body, self::RULES), $r->body());
+        $data = Validator::check($body, ['id_tarif' => 'required|integer'] + self::RULES);
+        $data['tarif_pertemuan'] = $this->nominalTarif($data);
         $id = Siswa::create($data);
         Response::success(Siswa::find($id), 'Siswa berhasil ditambahkan', 201);
     }
@@ -69,33 +68,33 @@ class SiswaController
     {
         $current = Siswa::find($r->id());
         $data = Validator::check($r->body() + $current, self::RULES);
-        $data = $this->terapkanTarif($data, $r->body(), $current);
+        $data['id_tarif'] = $data['id_tarif'] === null ? null : (int) $data['id_tarif'];
+        $berubah = $data['id_tarif'] !== $current['id_tarif'] || $data['jenis_siswa'] !== $current['jenis_siswa'];
+        // Nominal tidak pernah diambil dari kiriman klien.
+        $data['tarif_pertemuan'] = $berubah ? $this->nominalTarif($data) : $current['tarif_pertemuan'];
         Siswa::update($current['id_siswa'], $data);
         Response::success(Siswa::find($current['id_siswa']), 'Data siswa diperbarui');
     }
 
-    /** Bila memakai Master Tarif, nominal ditentukan server, bukan kiriman klien. */
-    private function terapkanTarif(array $data, array $body, ?array $current = null): array
+    public function destroy(Request $r): void
     {
-        // Klien lama tidak mengirim id_tarif: lepas tautan bila nominal atau jenis diubah.
-        if ($current && !array_key_exists('id_tarif', $body)) {
-            if ((float) $data['tarif_pertemuan'] !== $current['tarif_pertemuan'] || $data['jenis_siswa'] !== $current['jenis_siswa']) {
-                $data['id_tarif'] = null;
-            }
-            return $data;
-        }
+        $hapusRiwayat = filter_var($r->body()['hapus_riwayat'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        Siswa::delete($r->id(), $hapusRiwayat);
+        Response::success(null, 'Siswa dihapus');
+    }
+
+    private function nominalTarif(array $data): float
+    {
         if (empty($data['id_tarif'])) {
-            $data['id_tarif'] = null;
-            return $data;
+            throw new HttpException('Pilih tarif dari Master Tarif.', 422, ['id_tarif' => 'Wajib dipilih.']);
         }
         $tarif = MasterTarif::find((int) $data['id_tarif']);
         if (!$tarif || $tarif['jenis'] !== $data['jenis_siswa']) {
             throw new HttpException('Tarif tidak sesuai dengan jenis siswa.', 422);
         }
-        if ($tarif['status_tarif'] !== 'aktif' && ($current['id_tarif'] ?? null) !== $tarif['id_tarif']) {
+        if ($tarif['status_tarif'] !== 'aktif') {
             throw new HttpException('Tarif tersebut sudah nonaktif.', 422);
         }
-        $data['tarif_pertemuan'] = $tarif['nominal'];
-        return $data;
+        return $tarif['nominal'];
     }
 }

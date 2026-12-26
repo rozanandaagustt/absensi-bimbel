@@ -65,4 +65,26 @@ class Siswa
         $set = implode(',', array_map(fn($k) => "$k = ?", self::KOLOM));
         Database::run("UPDATE siswa SET $set WHERE id_siswa = ?", [...array_map(fn($k) => $data[$k], self::KOLOM), $id]);
     }
+
+    /**
+     * Menghapus siswa secara permanen. Riwayat presensi dan pembayaran hanya ikut dihapus
+     * bila diminta; tanpa itu, siswa yang punya riwayat ditolak.
+     */
+    public static function delete(int $id, bool $withHistory): void
+    {
+        Database::transaction(function () use ($id, $withHistory) {
+            $siswa = self::find($id, true); // kunci yang sama dengan presensi dan pembayaran
+            $presensi = (int) Database::value('SELECT COUNT(*) FROM presensi_siswa WHERE id_siswa = ?', [$id]);
+            $bayar = (int) Database::value('SELECT COUNT(*) FROM pembayaran WHERE id_siswa = ?', [$id]);
+            if (($presensi || $bayar) && !$withHistory) {
+                throw new HttpException('Siswa punya riwayat. Centang "Hapus juga semua riwayat" atau nonaktifkan saja.', 422);
+            }
+            Database::run('DELETE FROM detail_pembayaran WHERE id_pembayaran IN (SELECT id_pembayaran FROM pembayaran WHERE id_siswa = ?)
+                OR id_presensi IN (SELECT id_presensi FROM presensi_siswa WHERE id_siswa = ?)', [$id, $id]);
+            Database::run('DELETE FROM pembayaran WHERE id_siswa = ?', [$id]);
+            Database::run('DELETE FROM presensi_siswa WHERE id_siswa = ?', [$id]);
+            Database::run('DELETE FROM siswa WHERE id_siswa = ?', [$id]);
+            error_log("Siswa dihapus: id=$id nama={$siswa['nama_siswa']} presensi=$presensi pembayaran=$bayar");
+        });
+    }
 }

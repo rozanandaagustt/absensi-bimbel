@@ -20,4 +20,4 @@
     <?php component('empty-state', ['message' => 'Siswa tidak ditemukan.']); ?>
     <?php component('pagination'); ?>
 </div>
-<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Data Siswa', 'body' => 'siswa/form', 'data' => ['tarifDefault' => $tarifDefault, 'daftarTarif' => $daftarTarif], 'wide' => true]); ?>
+<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Data Siswa', 'body' => 'siswa/form', 'data' => ['daftarTarif' => $daftarTarif], 'wide' => true]); ?>

@@ -365,3 +365,7 @@ main > :nth-child(n+4) { animation-delay: .18s; }
   .modal-tanya::before { background: #cbd5e1; }
 }
 @keyframes lembar { from { transform: translateY(100%); } }
+
+.tanya-centang { display: flex; align-items: center; gap: .7rem; margin-top: 1rem; border: 2px solid #fecaca; border-radius: 1rem; background: #fef2f2; padding: .75rem .9rem; text-align: left; font-size: .875rem; font-weight: 700; color: #991b1b; cursor: pointer; }
+.tanya-centang input { width: 1.2rem; height: 1.2rem; flex-shrink: 0; accent-color: #dc2626; }
+.tanya-tombol button:disabled { opacity: .45; cursor: not-allowed; }

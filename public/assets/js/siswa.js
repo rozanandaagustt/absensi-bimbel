@@ -14,21 +14,14 @@
   function pilihanTarif(terpilih) {
     const jenis = form.elements.jenis_siswa.value;
     const cocok = daftarTarif.filter((t) => t.jenis === jenis && (t.status_tarif === 'aktif' || t.id_tarif === dibuka?.id_tarif));
-    form.elements.id_tarif.innerHTML = (cocok.length ? '<option value="">Pilih tarif…</option>' : '')
-      + cocok.map((t) => `<option value="${t.id_tarif}">${esc(t.nama_tarif)} (${rupiah(t.nominal)})</option>`).join('')
-      + '<option value="manual">Tarif khusus (isi manual)</option>';
-    form.elements.id_tarif.value = cocok.some((t) => t.id_tarif === terpilih) ? terpilih : (cocok.length && terpilih !== 'manual' ? '' : 'manual');
-    isiNominal();
-  }
-
-  function isiNominal() {
-    const tarif = daftarTarif.find((t) => String(t.id_tarif) === form.elements.id_tarif.value);
-    form.elements.tarif_pertemuan.readOnly = form.elements.id_tarif.value !== 'manual';
-    if (tarif) form.elements.tarif_pertemuan.value = tarif.nominal;
+    form.elements.id_tarif.innerHTML = `<option value="">${cocok.length ? 'Pilih tarif…' : 'Belum ada tarif ' + jenis}</option>`
+      + cocok.map((t) => `<option value="${t.id_tarif}">${esc(t.nama_tarif)} (${rupiah(t.nominal)})</option>`).join('');
+    form.elements.id_tarif.value = cocok.some((t) => t.id_tarif === terpilih) ? terpilih : '';
+    // Siswa lama yang belum memakai Master Tarif.
+    $('#tarif-info').textContent = dibuka && !dibuka.id_tarif ? `Tarif saat ini ${rupiah(dibuka.tarif_pertemuan)}, belum dari daftar.` : '';
   }
 
   form.elements.jenis_siswa.addEventListener('change', () => pilihanTarif(null));
-  form.elements.id_tarif.addEventListener('change', isiNominal);
 
   function openForm(student) {
     dibuka = student;
@@ -38,11 +31,8 @@
       for (const [key, value] of Object.entries(student)) {
         if (form.elements[key]) form.elements[key].value = value;
       }
-      pilihanTarif(student.id_tarif ?? 'manual');
-    } else {
-      form.elements.tarif_pertemuan.value = form.dataset.defaultTarif;
-      pilihanTarif(null);
     }
+    pilihanTarif(student?.id_tarif ?? null);
     openModal('modal-siswa');
   }
 
@@ -52,7 +42,6 @@
       const body = Object.fromEntries(new FormData(form));
       const id = body.id_siswa;
       delete body.id_siswa;
-      if (body.id_tarif === 'manual') body.id_tarif = '';
       const result = await api(id ? `siswa/${id}` : 'siswa', { method: id ? 'PUT' : 'POST', body });
       closeModal('modal-siswa');
       toast(result.message);
@@ -86,6 +75,7 @@
             <button type="button" class="btn-icon" data-edit="${s.id_siswa}" title="Edit" aria-label="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></button>
             <button type="button" class="btn-icon" data-toggle="${s.id_siswa}" title="${s.status_siswa === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}" aria-label="${s.status_siswa === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}">
               <i data-lucide="${s.status_siswa === 'aktif' ? 'user-x' : 'user-check'}" class="h-4 w-4"></i></button>
+            <button type="button" class="btn-icon !text-red-600" data-delete="${s.id_siswa}" title="Hapus" aria-label="Hapus"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
           </div>
         </li>`).join('');
       $('#empty').classList.toggle('hidden', data.length > 0);
@@ -112,7 +102,32 @@
     });
   }
 
+  /** Konfirmasi hapus permanen. Riwayat hanya ikut terhapus bila dicentang. */
+  async function hapusSiswa(id, tombol, setelah) {
+    const s = await run(tombol, async () => (await api(`siswa/${id}`)).data);
+    if (!s) return;
+    const presensi = Object.values(s.rekap_kehadiran).reduce((a, b) => a + b, 0);
+    const riwayat = presensi > 0 || s.jumlah_pembayaran > 0;
+    const ya = await window.AHHA.konfirmasi({
+      jenis: 'hapus',
+      judul: 'Hapus siswa?',
+      nilai: s.nama_siswa,
+      pesan: riwayat
+        ? `Ikut terhapus: ${presensi} presensi dan ${s.jumlah_pembayaran} pembayaran (${rupiah(s.total_dibayarkan)}). Laporan pemasukan ikut berkurang dan data tidak bisa dikembalikan.`
+        : 'Siswa ini belum punya riwayat. Data tidak bisa dikembalikan.',
+      centang: riwayat ? 'Hapus juga semua riwayat' : '',
+      aksi: 'Hapus permanen',
+    });
+    if (!ya) return;
+    await run(tombol, async () => {
+      toast((await api(`siswa/${id}`, { method: 'DELETE', body: { hapus_riwayat: riwayat } })).message);
+      await setelah();
+    });
+  }
+
   if (detail) {
+    $('#delete-student').addEventListener('click', (event) => hapusSiswa(detail.dataset.id, event.currentTarget,
+      () => { location.href = window.AHHA.link('siswa'); }));
     $('#edit-student').addEventListener('click', () => students[0] && openForm(students[0]));
     document.addEventListener('pembayaran:sukses', loadDetail);
     loadDetail();
@@ -126,6 +141,8 @@
   rows.addEventListener('click', async (event) => {
     const edit = event.target.closest('[data-edit]');
     const toggle = event.target.closest('[data-toggle]');
+    const hapus = event.target.closest('[data-delete]');
+    if (hapus) return hapusSiswa(Number(hapus.dataset.delete), hapus, load);
     if (edit) openForm(students.find((s) => s.id_siswa === Number(edit.dataset.edit)));
     if (toggle) {
       const student = students.find((s) => s.id_siswa === Number(toggle.dataset.toggle));

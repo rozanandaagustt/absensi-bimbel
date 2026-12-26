@@ -5,7 +5,6 @@ class PengaturanController
         'nama_bimbel'    => 'required|max:100',
         'alamat_bimbel'  => 'max:255',
         'telepon_bimbel' => 'max:20',
-        'tarif_default'  => 'required|numeric',
     ];
 
     public function page(Request $r): void

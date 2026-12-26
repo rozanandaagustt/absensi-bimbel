@@ -103,7 +103,7 @@ window.AHHA = (() => {
   };
 
   /** Pengganti confirm() bawaan. Menghasilkan true hanya bila tombol aksi ditekan. */
-  function konfirmasi({ judul, pesan, aksi, nilai = '', jenis = 'awas' }) {
+  function konfirmasi({ judul, pesan, aksi, nilai = '', jenis = 'awas', centang = '' }) {
     if ($('.modal-tanya')) return Promise.resolve(false);
     const [ikon, kelas] = GAYA_TANYA[jenis];
     const d = document.createElement('dialog');
@@ -115,12 +115,15 @@ window.AHHA = (() => {
       <h2 id="tanya-judul">${esc(judul)}</h2>
       ${nilai ? `<p class="tanya-nilai">${esc(nilai)}</p>` : ''}
       <p id="tanya-pesan">${esc(pesan)}</p>
+      ${centang ? `<label class="tanya-centang"><input type="checkbox"><span>${esc(centang)}</span></label>` : ''}
       <div class="tanya-tombol">
         <button type="button" class="btn-secondary" value="" autofocus>Batal</button>
-        <button type="button" class="${kelas}" value="ya">${esc(aksi)}</button>
+        <button type="button" class="${kelas}" value="ya" ${centang ? 'disabled' : ''}>${esc(aksi)}</button>
       </div>`;
     document.body.appendChild(d);
     icons();
+    // Tombol aksi baru aktif setelah pilihan dicentang.
+    $('input[type="checkbox"]', d)?.addEventListener('change', (event) => { $('[value="ya"]', d).disabled = !event.target.checked; });
     return new Promise((resolve) => {
       d.addEventListener('click', (event) => {
         const tombol = event.target.closest('button');
