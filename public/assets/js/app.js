@@ -95,6 +95,44 @@ window.AHHA = (() => {
   const openModal = (id) => { const d = document.getElementById(id); d.showModal(); return d; };
   const closeModal = (id) => document.getElementById(id).close();
 
+  const GAYA_TANYA = {
+    bayar: ['wallet', 'btn-primary'],
+    hapus: ['trash-2', 'btn-danger'],
+    awas: ['triangle-alert', 'btn-danger'],
+    status: ['user-check', 'btn-primary'],
+  };
+
+  /** Pengganti confirm() bawaan. Menghasilkan true hanya bila tombol aksi ditekan. */
+  function konfirmasi({ judul, pesan, aksi, nilai = '', jenis = 'awas' }) {
+    if ($('.modal-tanya')) return Promise.resolve(false);
+    const [ikon, kelas] = GAYA_TANYA[jenis];
+    const d = document.createElement('dialog');
+    d.className = `modal modal-tanya tanya-${jenis}`;
+    d.setAttribute('aria-labelledby', 'tanya-judul');
+    d.setAttribute('aria-describedby', 'tanya-pesan');
+    d.innerHTML = `
+      <div class="tanya-ikon"><i data-lucide="${ikon}"></i></div>
+      <h2 id="tanya-judul">${esc(judul)}</h2>
+      ${nilai ? `<p class="tanya-nilai">${esc(nilai)}</p>` : ''}
+      <p id="tanya-pesan">${esc(pesan)}</p>
+      <div class="tanya-tombol">
+        <button type="button" class="btn-secondary" value="" autofocus>Batal</button>
+        <button type="button" class="${kelas}" value="ya">${esc(aksi)}</button>
+      </div>`;
+    document.body.appendChild(d);
+    icons();
+    return new Promise((resolve) => {
+      d.addEventListener('click', (event) => {
+        const tombol = event.target.closest('button');
+        if (tombol) d.close(tombol.value);
+        else if (event.target === d) d.close(''); // ketuk area gelap = batal
+      });
+      d.addEventListener('close', () => { d.remove(); resolve(d.returnValue === 'ya'); });
+      d.returnValue = '';
+      d.showModal();
+    });
+  }
+
   function debounce(fn, wait = 300) {
     let timer;
     return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); };
@@ -143,5 +181,5 @@ window.AHHA = (() => {
   });
 
   icons();
-  return { celebrate, $, esc, rupiah, tanggal, icons, link, toast, api, run, loadingRow, pagination, openModal, closeModal, debounce, monthPicker };
+  return { celebrate, konfirmasi, $, esc, rupiah, tanggal, icons, link, toast, api, run, loadingRow, pagination, openModal, closeModal, debounce, monthPicker };
 })();

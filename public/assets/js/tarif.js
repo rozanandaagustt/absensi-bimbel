@@ -43,12 +43,12 @@
     });
   });
 
-  rows.addEventListener('click', (event) => {
+  rows.addEventListener('click', async (event) => {
     const tombol = event.target.closest('[data-id]');
     if (!tombol) return;
     const t = daftar.find((x) => x.id_tarif === Number(tombol.dataset.id));
     const next = t.status_tarif === 'aktif' ? 'nonaktif' : 'aktif';
-    if (next === 'nonaktif' && !confirm(`Nonaktifkan "${t.nama_tarif}"? Siswa yang sudah memakainya tidak berubah.`)) return;
+    if (next === 'nonaktif' && !await window.AHHA.konfirmasi({ judul: 'Nonaktifkan tarif?', nilai: t.nama_tarif, pesan: 'Siswa yang sudah memakainya tidak berubah.', aksi: 'Nonaktifkan' })) return;
     run(tombol, async () => {
       toast((await api(`tarif/${t.id_tarif}`, { method: 'PUT', body: { status_tarif: next } })).message);
       await load();

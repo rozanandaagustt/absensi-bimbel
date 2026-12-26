@@ -123,14 +123,15 @@
   $('#search').addEventListener('input', debounce(() => { page = 1; load(); }));
   $('#status').addEventListener('change', () => { page = 1; load(); });
   $('#jenis').addEventListener('change', () => { page = 1; load(); });
-  rows.addEventListener('click', (event) => {
+  rows.addEventListener('click', async (event) => {
     const edit = event.target.closest('[data-edit]');
     const toggle = event.target.closest('[data-toggle]');
     if (edit) openForm(students.find((s) => s.id_siswa === Number(edit.dataset.edit)));
     if (toggle) {
       const student = students.find((s) => s.id_siswa === Number(toggle.dataset.toggle));
       const next = student.status_siswa === 'aktif' ? 'nonaktif' : 'aktif';
-      if (!confirm(`Ubah status ${student.nama_siswa} menjadi ${next}? Riwayat presensi dan pembayaran tetap tersimpan.`)) return;
+      const off = next === 'nonaktif';
+      if (!await window.AHHA.konfirmasi({ jenis: off ? 'awas' : 'status', judul: off ? 'Nonaktifkan siswa?' : 'Aktifkan siswa?', nilai: student.nama_siswa, pesan: 'Riwayat presensi dan pembayaran tetap tersimpan.', aksi: off ? 'Nonaktifkan' : 'Aktifkan' })) return;
       run(toggle, async () => {
         toast((await api(`siswa/${student.id_siswa}`, { method: 'PUT', body: { status_siswa: next } })).message);
         await load();

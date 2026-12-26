@@ -137,20 +137,22 @@
     await load();
   }
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const tombol = event.submitter;
     const { student, day, record } = selected;
     const status = form.elements.status_kehadiran.value;
     const pay = status === 'hadir' && selected.due > 0 && form.elements.bayar.checked;
-    if (pay && !confirm(`Catat pembayaran ${rupiah(selected.due)} dari ${student.nama_siswa}? Pembayaran tidak dapat dibatalkan dari aplikasi.`)) return;
+    if (pay && !await window.AHHA.konfirmasi({ jenis: 'bayar', judul: 'Catat pembayaran?', nilai: rupiah(selected.due), pesan: `Dari ${student.nama_siswa}. Pembayaran tidak dapat dibatalkan dari aplikasi.`, aksi: 'Ya, catat' })) return;
     const body = { status_kehadiran: status, bayar: pay };
-    run(event.submitter, async () => finish(record
+    run(tombol, async () => finish(record
       ? await api(`presensi/${record.id_presensi}`, { method: 'PUT', body })
       : await api('presensi', { method: 'POST', body: { ...body, id_siswa: student.id_siswa, tanggal: day.tanggal } }), pay));
   });
-  field('hapus').addEventListener('click', (event) => {
-    if (!confirm('Hapus presensi ini?')) return;
-    run(event.currentTarget, async () => finish(await api(`presensi/${selected.record.id_presensi}`, { method: 'DELETE' })));
+  field('hapus').addEventListener('click', async (event) => {
+    const tombol = event.currentTarget; // currentTarget hilang setelah await
+    if (!await window.AHHA.konfirmasi({ jenis: 'hapus', judul: 'Hapus presensi?', pesan: `Presensi ${selected.student.nama_siswa} pada tanggal ini akan dihapus.`, aksi: 'Hapus' })) return;
+    run(tombol, async () => finish(await api(`presensi/${selected.record.id_presensi}`, { method: 'DELETE' })));
   });
 
   form.addEventListener('change', togglePay);

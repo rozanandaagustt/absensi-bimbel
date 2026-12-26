@@ -65,11 +65,12 @@
     form.elements.sampai.addEventListener('change', () => loadBill());
     form.elements.jumlah_bayar.addEventListener('input', () => { idempotency = newKey(); });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      const tombol = event.submitter;
       const amount = Number(form.elements.jumlah_bayar.value);
-      if (!confirm(`Catat pembayaran ${rupiah(amount)}? Transaksi tidak dapat dibatalkan dari aplikasi.`)) return;
-      run(event.submitter, async () => {
+      if (!await window.AHHA.konfirmasi({ jenis: 'bayar', judul: 'Catat pembayaran?', nilai: rupiah(amount), pesan: 'Transaksi tidak dapat dibatalkan dari aplikasi.', aksi: 'Ya, catat' })) return;
+      run(tombol, async () => {
         const result = await api('pembayaran', {
           method: 'POST',
           body: {
