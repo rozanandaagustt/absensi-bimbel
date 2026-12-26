@@ -7,15 +7,41 @@
   let page = 1;
   let students = [];
 
+  const daftarTarif = JSON.parse(form.dataset.tarif || '[]');
+  let dibuka = null;
+
+  /** Isi pilihan tarif sesuai jenis siswa. Tarif nonaktif hanya tampil bila sedang dipakai siswa ini. */
+  function pilihanTarif(terpilih) {
+    const jenis = form.elements.jenis_siswa.value;
+    const cocok = daftarTarif.filter((t) => t.jenis === jenis && (t.status_tarif === 'aktif' || t.id_tarif === dibuka?.id_tarif));
+    form.elements.id_tarif.innerHTML = (cocok.length ? '<option value="">Pilih tarif…</option>' : '')
+      + cocok.map((t) => `<option value="${t.id_tarif}">${esc(t.nama_tarif)} (${rupiah(t.nominal)})</option>`).join('')
+      + '<option value="manual">Tarif khusus (isi manual)</option>';
+    form.elements.id_tarif.value = cocok.some((t) => t.id_tarif === terpilih) ? terpilih : (cocok.length && terpilih !== 'manual' ? '' : 'manual');
+    isiNominal();
+  }
+
+  function isiNominal() {
+    const tarif = daftarTarif.find((t) => String(t.id_tarif) === form.elements.id_tarif.value);
+    form.elements.tarif_pertemuan.readOnly = form.elements.id_tarif.value !== 'manual';
+    if (tarif) form.elements.tarif_pertemuan.value = tarif.nominal;
+  }
+
+  form.elements.jenis_siswa.addEventListener('change', () => pilihanTarif(null));
+  form.elements.id_tarif.addEventListener('change', isiNominal);
+
   function openForm(student) {
+    dibuka = student;
     form.reset();
     form.elements.id_siswa.value = '';
     if (student) {
       for (const [key, value] of Object.entries(student)) {
         if (form.elements[key]) form.elements[key].value = value;
       }
+      pilihanTarif(student.id_tarif ?? 'manual');
     } else {
       form.elements.tarif_pertemuan.value = form.dataset.defaultTarif;
+      pilihanTarif(null);
     }
     openModal('modal-siswa');
   }
@@ -26,6 +52,7 @@
       const body = Object.fromEntries(new FormData(form));
       const id = body.id_siswa;
       delete body.id_siswa;
+      if (body.id_tarif === 'manual') body.id_tarif = '';
       const result = await api(id ? `siswa/${id}` : 'siswa', { method: id ? 'PUT' : 'POST', body });
       closeModal('modal-siswa');
       toast(result.message);
@@ -37,7 +64,7 @@
   async function load() {
     rows.innerHTML = '<li class="memuat">Memuat…</li>';
     await run(null, async () => {
-      const { data, meta } = await api('siswa', { query: { cari: $('#search').value, status: $('#status input:checked').value, page } });
+      const { data, meta } = await api('siswa', { query: { cari: $('#search').value, status: $('#status input:checked').value, jenis: $('#jenis input:checked').value, page } });
       if (!data.length && page > 1) { page -= 1; return load(); }
       students = data;
       rows.innerHTML = data.map((s) => `
@@ -45,6 +72,7 @@
           <img class="avatar" src="${link('assets/img/anak-' + (s.jenis_kelamin === 'P' ? 'p' : 'l') + '.svg')}" alt="">
           <div class="item-isi">
             <a class="item-nama" href="${link('siswa/' + s.id_siswa)}">${esc(s.nama_siswa)}</a>
+            <span class="badge ${s.jenis_siswa === 'privat' ? 'badge-violet' : 'badge-blue'}">${esc(s.jenis_siswa)}</span>
             ${s.status_siswa === 'nonaktif' ? '<span class="badge badge-slate">Nonaktif</span>' : ''}
             <p>${esc(s.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan')}, wali ${esc(s.nama_wali)}</p>
             <p>${esc(s.no_hp_wali)}</p>
@@ -94,6 +122,7 @@
   $('#add-student').addEventListener('click', () => openForm(null));
   $('#search').addEventListener('input', debounce(() => { page = 1; load(); }));
   $('#status').addEventListener('change', () => { page = 1; load(); });
+  $('#jenis').addEventListener('change', () => { page = 1; load(); });
   rows.addEventListener('click', (event) => {
     const edit = event.target.closest('[data-edit]');
     const toggle = event.target.closest('[data-toggle]');

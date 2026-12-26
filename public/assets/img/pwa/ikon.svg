@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa79b"/><stop offset="1" stop-color="#12524f"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="236" r="164" fill="#fff" opacity=".12"/>
+<!-- badan -->
+<path d="M150 400c10-62 54-84 106-84s96 22 106 84z" fill="#f6b83c"/>
+<path d="M226 320l30 30 30-30z" fill="#fff"/>
+<!-- kepala -->
+<g fill="#f6c49b"><circle cx="164" cy="240" r="21"/><circle cx="348" cy="240" r="21"/><circle cx="256" cy="232" r="96"/></g>
+<path d="M162 232c-6-62 36-90 94-90s100 28 94 90c-20-6-34-22-42-42-30 26-86 40-146 42z" fill="#2b211c"/>
+<g fill="#17302f"><ellipse cx="220" cy="240" rx="13" ry="17"/><ellipse cx="292" cy="240" rx="13" ry="17"/></g>
+<g fill="#fff"><circle cx="224" cy="233" r="4.5"/><circle cx="296" cy="233" r="4.5"/></g>
+<g fill="#fb7185" opacity=".5"><circle cx="196" cy="274" r="17"/><circle cx="316" cy="274" r="17"/></g>
+<path d="M230 276q26 30 52 0z" fill="#7c2d12"/>
+<!-- toga -->
+<path d="M192 146v34c34-22 94-22 128 0v-34z" fill="#0b2b2a"/>
+<path d="M256 80l136 56-136 56-136-56z" fill="#123b39" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<path d="M256 136l100 22v52" fill="none" stroke="#ffd15c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="256" cy="136" r="11" fill="#ffd15c"/><path d="M345 205h22l8 36h-38z" fill="#ffd15c"/>
+<!-- buku -->
+<path d="M132 342c48-18 92-10 124 14 32-24 76-32 124-14v68c-48-16-92-8-124 16-32-24-76-32-124-16z" fill="#fff" stroke="#0b2b2a" stroke-width="10" stroke-linejoin="round"/>
+<path d="M256 357v68" stroke="#0b2b2a" stroke-width="8"/>
+<g stroke="#9fd3cd" stroke-width="9" stroke-linecap="round" fill="none"><path d="M158 368q34-8 70 6M158 393q34-8 70 6M354 368q-34-8-70 6M354 393q-34-8-70 6"/></g>
+<g fill="#f6c49b"><ellipse cx="136" cy="392" rx="17" ry="22"/><ellipse cx="376" cy="392" rx="17" ry="22"/></g>
+</svg>

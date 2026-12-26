@@ -4,6 +4,8 @@ class Validator
     private const LABEL = [
         'nama_siswa' => 'Nama siswa', 'jenis_kelamin' => 'Jenis kelamin', 'alamat' => 'Alamat',
         'nama_wali' => 'Nama wali', 'no_hp_wali' => 'Nomor HP wali', 'tarif_pertemuan' => 'Tarif per pertemuan',
+        'jenis_siswa' => 'Jenis siswa', 'id_tarif' => 'Tarif', 'jenis' => 'Jenis', 'nama_tarif' => 'Nama tarif',
+        'nominal' => 'Nominal', 'status_tarif' => 'Status tarif',
         'status_siswa' => 'Status siswa', 'username' => 'Username', 'password' => 'Password',
         'id_siswa' => 'Siswa', 'tanggal' => 'Tanggal', 'jam_presensi' => 'Jam presensi',
         'status_kehadiran' => 'Status kehadiran', 'jumlah_bayar' => 'Nominal pembayaran',

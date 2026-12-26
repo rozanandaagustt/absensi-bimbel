@@ -2,6 +2,7 @@
 $menu = [
     ['dashboard', 'Dashboard', 'layout-dashboard'],
     ['siswa', 'Data Siswa', 'users'],
+    ['tarif', 'Master Tarif', 'tags'],
     ['presensi', 'Presensi Bulanan', 'calendar-check'],
     ['pembayaran', 'Pembayaran', 'wallet'],
     ['kalender', 'Kalender', 'calendar-days'],

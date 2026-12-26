@@ -1,12 +1,13 @@
 <?php
 class Siswa
 {
-    private const KOLOM = ['nama_siswa', 'jenis_kelamin', 'alamat', 'nama_wali', 'no_hp_wali', 'tarif_pertemuan', 'status_siswa'];
+    private const KOLOM = ['nama_siswa', 'jenis_kelamin', 'jenis_siswa', 'id_tarif', 'alamat', 'nama_wali', 'no_hp_wali', 'tarif_pertemuan', 'status_siswa'];
 
     public static function format(array $row): array
     {
         $row['id_siswa'] = (int) $row['id_siswa'];
         $row['tarif_pertemuan'] = (float) $row['tarif_pertemuan'];
+        $row['id_tarif'] = isset($row['id_tarif']) ? (int) $row['id_tarif'] : null;
         if (isset($row['sisa_tagihan'])) {
             $row['sisa_tagihan'] = (float) $row['sisa_tagihan'];
         }
@@ -23,7 +24,7 @@ class Siswa
     }
 
     /** @return array{0:array,1:int} */
-    public static function paginate(string $search, string $status, int $page, int $perPage): array
+    public static function paginate(string $search, string $status, int $page, int $perPage, string $jenis = ''): array
     {
         $where = [];
         $params = [];
@@ -35,6 +36,10 @@ class Siswa
         if (in_array($status, ['aktif', 'nonaktif'], true)) {
             $where[] = 's.status_siswa = ?';
             $params[] = $status;
+        }
+        if (in_array($jenis, ['reguler', 'privat'], true)) {
+            $where[] = 's.jenis_siswa = ?';
+            $params[] = $jenis;
         }
         $sql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
         $total = (int) Database::value("SELECT COUNT(*) FROM siswa s$sql", $params);

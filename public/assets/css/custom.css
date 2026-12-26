@@ -145,6 +145,7 @@
 @media (min-width: 768px) { .filter-laporan { grid-template-columns: repeat(4, minmax(0, 1fr)); } .filter-laporan > label:first-of-type { grid-column: auto; } }
 .judul-panel { display: flex; align-items: center; gap: .75rem; font-weight: 800; }
 .stat-baris { padding-top: .7rem; padding-bottom: .7rem; }
+.menu-hijau.menu-tile { --a: #0f766e; --b: #134e4a; }
 .menu-ungu.menu-tile { --a: #7c3aed; --b: #4c1d95; }
 .menu-biru.menu-tile { --a: #0e7490; --b: #164e63; }
 .menu-abu.menu-tile { --a: #475569; --b: #1e293b; }

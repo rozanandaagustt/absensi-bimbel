@@ -77,8 +77,9 @@ function view(string $name, array $data = [], bool $layout = true): void
     require APP_PATH . '/views/layouts/main.php';
 }
 
-function component(string $name, array $data = []): void
+function component(string $name, array $props = []): void
 {
-    extract($data, EXTR_SKIP);
+    // Nama parameter bukan $data agar properti "data" (untuk isi modal) ikut diekstrak.
+    extract($props, EXTR_SKIP);
     require APP_PATH . "/views/components/$name.php";
 }

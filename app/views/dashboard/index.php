@@ -55,8 +55,8 @@
 
 <section class="mt-5">
     <div class="section-head"><h2>Menu Lain</h2></div>
-    <div class="grid gap-3 sm:grid-cols-3">
-        <?php foreach ([['kalender', 'Kalender', 'ungu'], ['laporan', 'Laporan', 'biru'], ['pengaturan', 'Pengaturan', 'abu']] as [$path, $label, $warna]): ?>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <?php foreach ([['tarif', 'Master Tarif', 'hijau'], ['kalender', 'Kalender', 'ungu'], ['laporan', 'Laporan', 'biru'], ['pengaturan', 'Pengaturan', 'abu']] as [$path, $label, $warna]): ?>
             <a href="<?= url($path) ?>" class="menu-tile menu-<?= $warna ?>">
                 <span class="menu-icon"><img src="<?= asset('img/menu-' . $path . '.svg') ?>" alt="" class="h-full w-full"></span>
                 <span class="min-w-0 flex-1 leading-tight"><?= $label ?></span>

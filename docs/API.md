@@ -112,3 +112,14 @@ Respons: `data.judul`, `data.kolom[]` (`key,label,tipe`), `data.baris[]`, `data.
 ## CORS
 
 Aplikasi mobile tidak memerlukannya. Untuk Flutter Web, isi `cors_origins` di `config/app.php`.
+
+## Master tarif
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/tarif?jenis=&status=` | Daftar tarif (`jenis`: reguler/privat, `status`: aktif/nonaktif) |
+| POST | `/tarif` | `jenis`, `nama_tarif`, `nominal` (> 0) |
+| PUT | `/tarif/{id}` | `status_tarif` (nominal tidak bisa diubah) |
+
+`/siswa` juga menerima `jenis_siswa` (bawaan `reguler`) dan `id_tarif`. Bila `id_tarif` diisi,
+`tarif_pertemuan` diambil dari Master Tarif. `GET /siswa?jenis=privat` menyaring menurut jenis.

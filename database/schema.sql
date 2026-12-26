@@ -14,10 +14,23 @@ CREATE TABLE users (
   UNIQUE KEY uq_users_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
+CREATE TABLE master_tarif (
+  id_tarif     BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  jenis        ENUM('reguler','privat') NOT NULL,
+  nama_tarif   VARCHAR(100) NOT NULL,
+  nominal      DECIMAL(12,2) NOT NULL,
+  status_tarif ENUM('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_tarif (jenis, nama_tarif, nominal)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
+
 CREATE TABLE siswa (
   id_siswa        BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nama_siswa      VARCHAR(100) NOT NULL,
   jenis_kelamin   ENUM('L','P') NOT NULL,
+  jenis_siswa     ENUM('reguler','privat') NOT NULL DEFAULT 'reguler',
+  id_tarif        BIGINT UNSIGNED NULL,
   alamat          TEXT NOT NULL,
   nama_wali       VARCHAR(100) NOT NULL,
   no_hp_wali      VARCHAR(20)  NOT NULL,
@@ -26,7 +39,9 @@ CREATE TABLE siswa (
   created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   KEY idx_siswa_nama (nama_siswa),
-  KEY idx_siswa_status (status_siswa)
+  KEY idx_siswa_status (status_siswa),
+  KEY idx_siswa_tarif (id_tarif),
+  CONSTRAINT fk_siswa_tarif FOREIGN KEY (id_tarif) REFERENCES master_tarif(id_tarif) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci /*T![auto_id_cache] AUTO_ID_CACHE=1 */;
 
 -- Kolom *_otomatis menyimpan hasil API/akhir pekan, terpisah dari keputusan admin.

@@ -9,10 +9,12 @@
             <img class="mb-3 h-20 w-20" src="<?= asset('img/anak-' . ($siswa['jenis_kelamin'] === 'P' ? 'p' : 'l') . '.svg') ?>" alt="">
             <h2 class="text-xl font-extrabold"><?= e($siswa['nama_siswa']) ?></h2>
             <span class="badge <?= $siswa['status_siswa'] === 'aktif' ? 'badge-green' : 'badge-slate' ?>"><?= e($siswa['status_siswa']) ?></span>
+            <span class="badge <?= $siswa['jenis_siswa'] === 'privat' ? 'badge-violet' : 'badge-blue' ?>"><?= e($siswa['jenis_siswa']) ?></span>
             <dl class="mt-4 space-y-3 text-sm">
                 <?php foreach ([
                     'Jenis kelamin' => $siswa['jenis_kelamin'] === 'L' ? 'Laki-laki' : 'Perempuan',
                     'Alamat' => $siswa['alamat'], 'Nama wali' => $siswa['nama_wali'], 'Nomor HP wali' => $siswa['no_hp_wali'],
+                    'Jenis siswa' => ucfirst($siswa['jenis_siswa']),
                     'Tarif per pertemuan' => rupiah($siswa['tarif_pertemuan']),
                 ] as $label => $value): ?>
                     <div><dt class="text-slate-500"><?= $label ?></dt><dd class="font-medium"><?= nl2br(e($value)) ?></dd></div>
@@ -33,5 +35,5 @@
         </div>
     </div>
 </div>
-<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Edit Siswa', 'body' => 'siswa/form', 'data' => ['tarifDefault' => $tarifDefault], 'wide' => true]); ?>
+<?php component('modal', ['id' => 'modal-siswa', 'title' => 'Edit Siswa', 'body' => 'siswa/form', 'data' => ['tarifDefault' => $tarifDefault, 'daftarTarif' => $daftarTarif], 'wide' => true]); ?>
 <?php component('modal', ['id' => 'modal-bayar', 'title' => 'Pembayaran', 'body' => 'pembayaran/modal', 'wide' => true]); ?>

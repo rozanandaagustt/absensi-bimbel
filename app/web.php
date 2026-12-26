@@ -39,6 +39,7 @@ $routes = [
     'GET /dashboard'          => [DashboardController::class, 'page'],
     'GET /siswa'              => [SiswaController::class, 'page'],
     'GET /siswa/{id}'         => [SiswaController::class, 'detailPage'],
+    'GET /tarif'              => [TarifController::class, 'page'],
     'GET /presensi'           => [PresensiController::class, 'page'],
     'GET /pembayaran'         => [PembayaranController::class, 'page'],
     'GET /pembayaran/riwayat' => [PembayaranController::class, 'riwayatPage'],

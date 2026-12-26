@@ -8,7 +8,7 @@
 return function (string $path, string $mode): void {
     try {
         $routes = [];
-        foreach (['auth', 'siswa', 'presensi', 'pembayaran', 'kalender', 'laporan'] as $file) {
+        foreach (['auth', 'siswa', 'tarif', 'presensi', 'pembayaran', 'kalender', 'laporan'] as $file) {
             array_push($routes, ...require __DIR__ . "/routes/$file.php");
         }
 

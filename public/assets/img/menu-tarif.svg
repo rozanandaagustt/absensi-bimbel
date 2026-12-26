@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.g{animation:g 2.4s ease-in-out infinite;transform-origin:20px 18px}.k{animation:k 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes g{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}@keyframes k{50%{transform:scale(1.18)}}</style>
+<g class="g"><path d="M14 14h20l22 22-20 20-22-22z" fill="#f59e0b" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="23" r="4" fill="#fff"/>
+<path d="M30 36l12 12M36 30l12 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+<g class="k"><circle cx="48" cy="15" r="9" fill="#10b981"/><path d="M48 10v10M43 15h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>

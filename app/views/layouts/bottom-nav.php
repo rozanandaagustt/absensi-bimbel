@@ -4,7 +4,7 @@
             <i data-lucide="<?= $icon ?>" class="h-6 w-6"></i>
         </a>
     <?php endforeach; ?>
-    <button type="button" class="bottom-item <?= in_array($active ?? '', ['kalender', 'laporan', 'pengaturan'], true) ? 'bottom-item-active' : '' ?>" data-toggle-sidebar aria-label="Menu">
+    <button type="button" class="bottom-item <?= in_array($active ?? '', ['tarif', 'kalender', 'laporan', 'pengaturan'], true) ? 'bottom-item-active' : '' ?>" data-toggle-sidebar aria-label="Menu">
         <i data-lucide="layout-grid" class="h-6 w-6"></i>
     </button>
 </nav>

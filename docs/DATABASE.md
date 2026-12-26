@@ -68,3 +68,10 @@ Tabel tanpa relasi: `pengaturan`, `percobaan_login`.
 | data | MEDIUMBLOB | Isi session |
 | diperbarui | INT UNSIGNED | Waktu akses terakhir (epoch) |
 
+
+## master_tarif
+
+`id_tarif`, `jenis` (reguler/privat), `nama_tarif`, `nominal`, `status_tarif`, `created_at`, `updated_at`.
+`siswa` mendapat kolom `jenis_siswa` dan `id_tarif` (boleh NULL = tarif khusus).
+`siswa.tarif_pertemuan` tetap menjadi nilai yang dipakai presensi.
+Database lama: jalankan `database/migrasi_001_tarif.sql` sekali.
