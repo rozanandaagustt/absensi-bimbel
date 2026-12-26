@@ -389,3 +389,14 @@ main > :nth-child(n+4) { animation-delay: .18s; }
 .impor-daftar b { overflow-wrap: anywhere; }
 .impor-daftar small { flex: 1 1 100%; color: #b45309; }
 .impor-daftar .badge { margin-left: auto; }
+
+/* Halaman pasang aplikasi */
+.pasang-kartu { margin: 0 auto; padding-top: 1.75rem; }
+.pasang-ikon { display: block; width: 6rem; height: 6rem; margin: 0 auto .75rem; border-radius: 1.5rem; }
+.pasang-ket { margin: .5rem 0 1.25rem; text-align: center; font-size: .9rem; color: #475569; }
+.pasang-kartu .masuk-tombol[hidden] { display: none; }
+.pasang-kartu .masuk-tombol:disabled { animation: none; opacity: .65; cursor: default; }
+.pasang-langkah { list-style: decimal; padding-left: 1.25rem; display: grid; gap: .5rem; font-size: .9rem; color: #0f2e2c; }
+.pasang-langkah[hidden] { display: none; }
+.pasang-buka { display: block; margin-top: 1rem; text-align: center; font-size: .8rem; color: #64748b; text-decoration: underline; }
+@media (display-mode: standalone) { .pasang-link { display: none !important; } }

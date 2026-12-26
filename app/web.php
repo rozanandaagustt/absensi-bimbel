@@ -56,6 +56,12 @@ try {
     Auth::startSession();
     $method = Request::method() === 'HEAD' ? 'GET' : Request::method();
 
+    // Halaman pasang aplikasi terbuka tanpa login.
+    if ($path === '/pasang' && $method === 'GET') {
+        view('pasang', [], false);
+        exit;
+    }
+
     if ($path === '/login') {
         $auth = new AuthController();
         $method === 'POST' ? $auth->loginWeb(new Request()) : $auth->loginPage();

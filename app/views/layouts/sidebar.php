@@ -23,6 +23,7 @@ $menu = [
                 <i data-lucide="<?= $icon ?>" class="h-5 w-5"></i><?= e($label) ?>
             </a>
         <?php endforeach; ?>
+        <a href="<?= url('pasang') ?>" class="nav-link pasang-link"><i data-lucide="download" class="h-5 w-5"></i>Pasang Aplikasi</a>
     </nav>
     <form method="post" action="<?= url('logout') ?>" class="border-t border-white/10 p-3">
         <input type="hidden" name="_csrf" value="<?= e(Auth::csrfToken()) ?>">

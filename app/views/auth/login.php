@@ -33,6 +33,7 @@
                 <i class="putar" aria-hidden="true"></i>
             </button>
         </form>
+        <a class="pasang-link mt-4 block text-center text-sm font-bold text-[#17625f] underline" href="<?= url('pasang') ?>">Pasang aplikasi di HP</a>
     </div>
     <p class="text-center text-xs text-white/60 md:col-span-2">Created by <b class="font-bold text-white/90">OGE TEAM</b></p>
 </main>
