@@ -127,3 +127,12 @@ Aplikasi mobile tidak memerlukannya. Untuk Flutter Web, isi `cors_origins` di `c
 
 `DELETE /siswa/{id}` menghapus permanen. Bila siswa punya presensi atau pembayaran, kirim
 `{"hapus_riwayat": true}` agar semuanya ikut terhapus; tanpa itu ditolak (422).
+
+## Import siswa
+
+| Method | Path | Keterangan |
+|---|---|---|
+| GET | `/siswa/impor` | `pilihan_tarif` (label tarif aktif) dan `maks` |
+| POST | `/siswa/impor` | `{"simpan": false, "baris": [{"baris":2,"nama_siswa","jenis_kelamin","tarif","nama_wali","no_hp_wali","alamat"}]}`. `simpan: true` menambahkan baris yang lolos. Nama + wali yang sudah ada dilewati |
+
+`alamat` dan `no_hp_wali` opsional (disimpan sebagai teks kosong).

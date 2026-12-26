@@ -64,7 +64,7 @@
             <span class="badge ${s.jenis_siswa === 'privat' ? 'badge-violet' : 'badge-blue'}">${esc(s.jenis_siswa)}</span>
             ${s.status_siswa === 'nonaktif' ? '<span class="badge badge-slate">Nonaktif</span>' : ''}
             <p>${esc(s.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan')}, wali ${esc(s.nama_wali)}</p>
-            <p>${esc(s.no_hp_wali)}</p>
+            ${s.no_hp_wali ? `<p>${esc(s.no_hp_wali)}</p>` : ''}
           </div>
           <div class="item-angka">
             <b class="${s.sisa_tagihan ? 'text-amber-600' : 'text-emerald-600'}">${s.sisa_tagihan ? rupiah(s.sisa_tagihan) : 'Lunas'}</b>
@@ -135,6 +135,7 @@
   }
 
   $('#add-student').addEventListener('click', () => openForm(null));
+  document.addEventListener('siswa:diimpor', () => { page = 1; load(); });
   $('#search').addEventListener('input', debounce(() => { page = 1; load(); }));
   $('#status').addEventListener('change', () => { page = 1; load(); });
   $('#jenis').addEventListener('change', () => { page = 1; load(); });

@@ -18,7 +18,7 @@
                     'Jenis siswa' => ucfirst($siswa['jenis_siswa']),
                     'Tarif per pertemuan' => rupiah($siswa['tarif_pertemuan']),
                 ] as $label => $value): ?>
-                    <div><dt class="text-slate-500"><?= $label ?></dt><dd class="font-medium"><?= nl2br(e($value)) ?></dd></div>
+                    <div><dt class="text-slate-500"><?= $label ?></dt><dd class="font-medium"><?= nl2br(e($value !== '' ? $value : '-')) ?></dd></div>
                 <?php endforeach; ?>
             </dl>
         </section>

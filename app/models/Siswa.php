@@ -56,14 +56,31 @@ class Siswa
     {
         $cols = implode(',', self::KOLOM);
         $marks = implode(',', array_fill(0, count(self::KOLOM), '?'));
-        Database::run("INSERT INTO siswa ($cols) VALUES ($marks)", array_map(fn($k) => $data[$k], self::KOLOM));
+        Database::run("INSERT INTO siswa ($cols) VALUES ($marks)", self::nilai($data));
         return Database::insertId();
+    }
+
+    /** Satu INSERT per 100 siswa agar import tidak bolak-balik ke database. */
+    public static function createMany(array $daftar): void
+    {
+        $cols = implode(',', self::KOLOM);
+        $satu = '(' . implode(',', array_fill(0, count(self::KOLOM), '?')) . ')';
+        foreach (array_chunk($daftar, 100) as $bagian) {
+            Database::run("INSERT INTO siswa ($cols) VALUES " . implode(',', array_fill(0, count($bagian), $satu)),
+                array_merge(...array_map([self::class, 'nilai'], $bagian)));
+        }
+    }
+
+    /** Alamat dan nomor HP boleh kosong; disimpan sebagai teks kosong. */
+    private static function nilai(array $data): array
+    {
+        return array_map(fn($k) => in_array($k, ['alamat', 'no_hp_wali'], true) ? (string) ($data[$k] ?? '') : $data[$k], self::KOLOM);
     }
 
     public static function update(int $id, array $data): void
     {
         $set = implode(',', array_map(fn($k) => "$k = ?", self::KOLOM));
-        Database::run("UPDATE siswa SET $set WHERE id_siswa = ?", [...array_map(fn($k) => $data[$k], self::KOLOM), $id]);
+        Database::run("UPDATE siswa SET $set WHERE id_siswa = ?", [...self::nilai($data), $id]);
     }
 
     /**

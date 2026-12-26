@@ -6,15 +6,15 @@ class SiswaController
         'jenis_kelamin'   => 'required|in:L,P',
         'jenis_siswa'     => 'required|in:reguler,privat',
         'id_tarif'        => 'integer',
-        'alamat'          => 'required|max:1000',
+        'alamat'          => 'max:1000',
         'nama_wali'       => 'required|max:100',
-        'no_hp_wali'      => 'required|phone',
+        'no_hp_wali'      => 'phone|max:20',
         'status_siswa'    => 'required|in:aktif,nonaktif',
     ];
 
     public function page(Request $r): void
     {
-        view('siswa/index', ['title' => 'Data Siswa', 'active' => 'siswa', 'scripts' => ['siswa'],
+        view('siswa/index', ['title' => 'Data Siswa', 'active' => 'siswa', 'scripts' => ['siswa', 'xlsx-mini', 'impor'],
             'daftarTarif' => MasterTarif::all()]);
     }
 
@@ -74,6 +74,19 @@ class SiswaController
         $data['tarif_pertemuan'] = $berubah ? $this->nominalTarif($data) : $current['tarif_pertemuan'];
         Siswa::update($current['id_siswa'], $data);
         Response::success(Siswa::find($current['id_siswa']), 'Data siswa diperbarui');
+    }
+
+    public function imporInfo(Request $r): void
+    {
+        Response::success(['pilihan_tarif' => ImporSiswaService::pilihanTarif(), 'maks' => ImporSiswaService::MAKS]);
+    }
+
+    public function impor(Request $r): void
+    {
+        $body = $r->body();
+        $simpan = filter_var($body['simpan'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $hasil = ImporSiswaService::jalankan($body['baris'] ?? null, $simpan);
+        Response::success($hasil, $simpan ? $hasil['tersimpan'] . ' siswa diimpor' : 'File diperiksa');
     }
 
     public function destroy(Request $r): void

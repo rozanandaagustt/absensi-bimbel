@@ -384,3 +384,15 @@ main > :nth-child(n+4) { animation-delay: .18s; }
 .grid-wrap { height: min(70vh, 34.2rem); }
 .grid-table tbody tr > * { height: 3.75rem; }
 @media print { .grid-wrap { height: auto; max-height: none; } }
+
+/* Import siswa dari Excel */
+.impor-langkah { list-style: decimal; padding-left: 1.2rem; display: grid; gap: 1rem; font-size: .875rem; }
+.impor-langkah p { margin: .15rem 0 .5rem; color: #64748b; }
+.impor-langkah input[type=file] { width: 100%; }
+.impor-ringkas { margin: 1rem 0 .5rem; font-weight: 700; color: #0f2e2c; }
+.impor-daftar { max-height: 14rem; overflow: auto; border: 1px solid #e2e8f0; border-radius: .75rem; font-size: .8rem; }
+.impor-daftar li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; padding: .45rem .7rem; }
+.impor-daftar li + li { border-top: 1px solid #eef2f1; }
+.impor-daftar b { overflow-wrap: anywhere; }
+.impor-daftar small { flex: 1 1 100%; color: #b45309; }
+.impor-daftar .badge { margin-left: auto; }
