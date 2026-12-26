@@ -10,26 +10,27 @@ class Auth
             return;
         }
         ini_set('session.use_strict_mode', '1');
-        ini_set('session.gc_maxlifetime', (string) (config('sesi_idle_menit') * 60));
+        $umur = config('sesi_berlaku_hari') * 86400;
+        ini_set('session.gc_maxlifetime', (string) $umur);
         ini_set('session.gc_probability', '1');
         ini_set('session.gc_divisor', '100');
         // Vercel tidak punya disk bersama antar permintaan, jadi session disimpan di database.
         session_set_save_handler(new SesiDatabase(), true);
         session_name('bimbel_ahha');
-        session_set_cookie_params([
+        $cookie = [
             'path'     => base_path_url() . '/',
             'httponly' => true,
             'samesite' => 'Lax',
-            'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
-        ]);
+            // Di Vercel, HTTPS berakhir di proxy sehingga perlu melihat header-nya juga.
+            'secure'   => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
+        ];
+        session_set_cookie_params(['lifetime' => $umur] + $cookie);
         session_start();
 
-        $idle = config('sesi_idle_menit') * 60;
-        if (isset($_SESSION['aktif_terakhir']) && time() - $_SESSION['aktif_terakhir'] > $idle) {
-            $_SESSION = [];
-            session_regenerate_id(true);
+        // Tetap masuk sampai logout: masa berlaku cookie diperpanjang setiap kali dipakai.
+        if (!empty($_SESSION['id_user'])) {
+            setcookie(session_name(), session_id(), ['expires' => time() + $umur] + $cookie);
         }
-        $_SESSION['aktif_terakhir'] = time();
     }
 
     public static function user(): ?array

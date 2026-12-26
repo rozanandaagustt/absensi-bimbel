@@ -5,7 +5,7 @@ $config = [
     'timezone'          => 'Asia/Jakarta',
     'debug'             => getenv('APP_DEBUG') === '1',
     'token_berlaku_hari'=> 30,
-    'sesi_idle_menit'   => 120,
+    'sesi_berlaku_hari' => 400, // batas umur cookie di Chrome; diperpanjang setiap dipakai
     'login_maks_gagal'  => 5,
     'login_blokir_menit'=> 15,
     'api_libur_url'     => getenv('API_LIBUR_URL') ?: 'https://indonesian-holidays.ahrulsyamil.com',

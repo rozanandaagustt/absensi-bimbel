@@ -64,7 +64,9 @@ class SesiDatabase implements SessionHandlerInterface, SessionIdInterface, Sessi
 
     public function gc(int $max_lifetime): int|false
     {
-        return Database::run('DELETE FROM sesi WHERE diperbarui < ?', [time() - $max_lifetime])->rowCount();
+        // Sesi yang belum login (hanya membuka halaman login) cukup disimpan sehari.
+        return Database::run("DELETE FROM sesi WHERE diperbarui < ? OR (diperbarui < ? AND data NOT LIKE '%id_user|%')",
+            [time() - $max_lifetime, time() - 86400])->rowCount();
     }
 
     private function batas(): int
