@@ -4,6 +4,11 @@
         <i data-lucide="search" class="h-4 w-4"></i>
         <input id="search" type="search" placeholder="Cari nama siswa" aria-label="Cari siswa">
     </label>
+    <fieldset id="jenis" class="chips" aria-label="Filter jenis siswa">
+        <?php foreach (['' => 'Semua jenis', 'reguler' => 'Reguler', 'privat' => 'Privat'] as $value => $label): ?>
+            <label><input type="radio" name="jenis_filter" value="<?= $value ?>" <?= $value === '' ? 'checked' : '' ?>><span><?= $label ?></span></label>
+        <?php endforeach; ?>
+    </fieldset>
 </div>
 <dl class="absen-ringkas">
     <div><dt>Kehadiran bulan ini</dt><dd id="total-hadir">0</dd></div>

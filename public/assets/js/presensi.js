@@ -4,6 +4,7 @@
   const grid = $('#grid');
   const form = $('#form-presensi');
   const field = (name) => $(`[data-f="${name}"]`, form);
+  const BARIS_MIN = 8;
   const LETTER = { hadir: '', izin: 'I', sakit: 'S', alpa: 'A' };
   const PAY = {
     lunas: ['check-circle-2', 'text-green-600', 'Lunas'],
@@ -25,7 +26,7 @@
     const scroll = [wrap.scrollLeft, wrap.scrollTop];
     wrap.classList.add('opacity-50');
     await run(null, async () => {
-      const result = await api('presensi', { query: { bulan: month, tahun: year, cari: $('#search').value, per_page: 500 } });
+      const result = await api('presensi', { query: { bulan: month, tahun: year, cari: $('#search').value, jenis: $('#jenis input:checked').value, per_page: 500 } });
       if (ticket !== request) return;
       const before = data && data.bulan === result.data.bulan && data.tahun === result.data.tahun ? records : null;
       data = result.data;
@@ -60,6 +61,17 @@
       <button type="button" class="btn-primary mt-1 !px-3 !py-1 !text-xs" data-pay="${s.id_siswa}">Bayar Semua</button></td>`;
   }
 
+  const jenisTag = (jenis) => (jenis === 'privat'
+    ? '<span class="tag-jenis badge-violet">Privat</span>'
+    : '<span class="tag-jenis badge-blue">Reguler</span>');
+
+  /** Baris kosong agar tinggi tabel tetap walau siswanya sedikit. */
+  function emptyRows(filled) {
+    const days = data.kalender.map((d) => `<td class="${d.status_hari === 'libur' ? 'td-libur' : ''} ${d.tanggal === data.hari_ini ? 'td-today' : ''}"><span class="cell"></span></td>`).join('');
+    return `<tr class="baris-isi" aria-hidden="true"><th class="col-nama"><span class="siswa"><span class="avatar"></span><span><span class="block">&nbsp;</span><small>&nbsp;</small></span></span></th>${days}<td class="col-bayar"></td></tr>`
+      .repeat(Math.max(0, BARIS_MIN - filled));
+  }
+
   function render() {
     const head = data.kalender.map((d, i) => `
       <th class="${d.status_hari === 'libur' ? 'td-libur' : ''}"><button type="button" class="day-head ${d.status_hari === 'libur' ? 'is-libur' : ''} ${d.tanggal === data.hari_ini ? 'is-today' : ''}"
@@ -67,7 +79,7 @@
 
     const body = data.siswa.map((s) => `
       <tr><th class="col-nama"><span class="siswa"><img class="avatar" src="${link('assets/img/anak-' + (s.jenis_kelamin === 'P' ? 'p' : 'l') + '.svg')}" alt="">
-        <span class="min-w-0"><span class="block">${esc(s.nama_siswa)}</span><small>${s.status_siswa === 'nonaktif' ? 'Nonaktif, ' : ''}${data.presensi.filter((p) => p.id_siswa === s.id_siswa && p.status_kehadiran === 'hadir').length} hadir</small></span></span></th>
+        <span class="min-w-0"><span class="block">${esc(s.nama_siswa)}</span><small class="ket-siswa">${jenisTag(s.jenis_siswa)}<span>${s.status_siswa === 'nonaktif' ? 'Nonaktif, ' : ''}${data.presensi.filter((p) => p.id_siswa === s.id_siswa && p.status_kehadiran === 'hadir').length} hadir</span></small></span></span></th>
       ${data.kalender.map((d) => {
         const p = records.get(key(s.id_siswa, d.tanggal));
         const off = d.status_hari === 'libur';
@@ -79,7 +91,7 @@
           ${mark}${pay ? `<span class="cell-pay"><i data-lucide="${pay[0]}" class="${pay[1]}"></i></span>` : ''}</button></td>`;
       }).join('')}${billCell(s)}</tr>`).join('');
 
-    grid.innerHTML = `<thead><tr><th class="col-nama">Nama Siswa</th>${head}<th class="col-bayar">Belum Dibayar</th></tr></thead><tbody>${body}</tbody>`;
+    grid.innerHTML = `<thead><tr><th class="col-nama">Nama Siswa</th>${head}<th class="col-bayar">Belum Dibayar</th></tr></thead><tbody>${body}${emptyRows(data.siswa.length)}</tbody>`;
     $('#total-hadir').textContent = data.presensi.filter((p) => p.status_kehadiran === 'hadir').length;
     $('#total-tagih').textContent = rupiah(data.siswa.reduce((sum, s) => sum + s.sisa_tagihan, 0));
     $('#empty').classList.toggle('hidden', data.siswa.length > 0);
@@ -167,5 +179,6 @@
 
   document.addEventListener('pembayaran:sukses', () => load());
   $('#search').addEventListener('input', debounce(() => load()));
+  $('#jenis').addEventListener('change', () => load());
   monthPicker($('#month-nav'), (m, y) => { month = m; year = y; load({ keepScroll: false }); });
 })();

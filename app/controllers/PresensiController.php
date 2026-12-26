@@ -14,7 +14,7 @@ class PresensiController
             throw new HttpException('Bulan atau tahun tidak valid.', 422);
         }
         [$page, $perPage] = $r->paging(50, 500);
-        [$data, $meta] = PresensiService::grid($year, $month, $r->get('cari'), $page, $perPage);
+        [$data, $meta] = PresensiService::grid($year, $month, $r->get('cari'), $page, $perPage, $r->get('jenis'));
         Response::success($data, 'Berhasil', 200, $meta);
     }
 

@@ -56,7 +56,7 @@ Token berlaku 30 hari; server hanya menyimpan hash SHA-256. Simpan token di `flu
 
 | Method | Path | Keterangan |
 |---|---|---|
-| GET | `/presensi` | Query `bulan`, `tahun`, `cari`. Mengembalikan `kalender`, `siswa` (dengan `sisa_tagihan` semua bulan), `presensi`. `per_page` berlaku untuk siswa (default 50, maks 500) |
+| GET | `/presensi` | Query `bulan`, `tahun`, `cari`, `jenis` (reguler/privat). Mengembalikan `kalender`, `siswa` (dengan `sisa_tagihan` semua bulan), `presensi`. `per_page` berlaku untuk siswa (default 50, maks 500) |
 | POST | `/presensi` | `{"id_siswa":1,"tanggal":"2026-12-21","status_kehadiran":"hadir","bayar":false}`. `bayar: true` sekaligus melunasi pertemuan itu (hanya hadir) |
 | PUT | `/presensi/{id}` | `{"status_kehadiran","bayar"}` |
 | DELETE | `/presensi/{id}` | Ditolak bila sudah dibayar |

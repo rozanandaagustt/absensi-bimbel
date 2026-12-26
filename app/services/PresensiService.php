@@ -2,7 +2,7 @@
 class PresensiService
 {
     /** Data tabel bulanan: kalender, siswa, dan seluruh presensinya. */
-    public static function grid(int $year, int $month, string $search, int $page, int $perPage): array
+    public static function grid(int $year, int $month, string $search, int $page, int $perPage, string $jenis = ''): array
     {
         KalenderService::prepare($year, $month);
         $from = sprintf('%04d-%02d-01', $year, $month);
@@ -15,10 +15,14 @@ class PresensiService
             $where .= ' AND s.nama_siswa LIKE ?';
             $params[] = '%' . addcslashes($search, '%_\\') . '%';
         }
+        if (in_array($jenis, ['reguler', 'privat'], true)) {
+            $where .= ' AND s.jenis_siswa = ?';
+            $params[] = $jenis;
+        }
         $total = (int) Database::value("SELECT COUNT(*) FROM siswa s WHERE $where", $params);
         $offset = ($page - 1) * $perPage;
         $students = array_map([Siswa::class, 'format'], Database::all(
-            "SELECT s.id_siswa, s.nama_siswa, s.tarif_pertemuan, s.status_siswa, s.jenis_kelamin,
+            "SELECT s.id_siswa, s.nama_siswa, s.tarif_pertemuan, s.status_siswa, s.jenis_kelamin, s.jenis_siswa,
                     (SELECT COALESCE(SUM(t.sisa),0) FROM (" . Presensi::SQL_TAGIHAN . ") t WHERE t.id_siswa = s.id_siswa) AS sisa_tagihan
              FROM siswa s WHERE $where
              ORDER BY s.nama_siswa, s.id_siswa LIMIT $perPage OFFSET $offset",
